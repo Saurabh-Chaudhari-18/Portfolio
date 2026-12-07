@@ -1,0 +1,122 @@
+// Minimal i18n layer: a single dictionary keyed by dot-path. The site ships in
+// English only; the per-language leaf shape is kept so a second language can
+// be added later by extending `Lang` and adding a key to every leaf.
+export type Lang = "en";
+
+export const LANGUAGES: Lang[] = ["en"];
+export const DEFAULT_LANG: Lang = "en";
+
+type Leaf = Record<Lang, string>;
+type Node = Leaf | { [key: string]: Node };
+
+function isLeaf(node: Node): node is Leaf {
+  return typeof (node as Leaf).en === "string";
+}
+
+export const DICT = {
+  picker: {
+    season: { en: "Theme" },
+    language: { en: "Language" },
+  },
+  seasons: {
+    monsoon: { en: "Monsoon" },
+    summer: { en: "Summer" },
+    winter: { en: "Winter" },
+    diwali: { en: "Diwali" },
+  },
+  nav: {
+    aria: { en: "Sections" },
+    home: { en: "Home" },
+    stack: { en: "Stack" },
+    experience: { en: "Experience" },
+    proof: { en: "Track record" },
+    project: { en: "Project" },
+    contact: { en: "Contact" },
+  },
+  header: {
+    availability: { en: "Open to backend roles" },
+  },
+  hero: {
+    greeting: { en: "$ whoami" },
+    roleLine: { en: "Java Backend / Full Stack Engineer." },
+    tagline: {
+      en: "Spring Boot, Kafka and PostgreSQL by day; multi-tenant SaaS built end to end after hours.",
+    },
+    cv: { en: "Download CV" },
+    hire: { en: "Contact me" },
+    scroll: { en: "Scroll to explore" },
+    keysHint: { en: "· hover over the keys" },
+  },
+  stack: {
+    kicker: { en: "// stack" },
+    title: { en: "Tech Stack" },
+    hint: { en: "(hint: hover over a key)" },
+    hintMobile: { en: "The tools I build with." },
+  },
+  proof: {
+    kicker: { en: "// track record" },
+    title: { en: "Track record" },
+    subtitle: { en: "Counted from my test suites and audits, not estimated." },
+  },
+  experience: {
+    kicker: { en: "// experience" },
+    title: { en: "Experience" },
+    subtitle: { en: "Where I’ve shipped." },
+  },
+  projects: {
+    kicker: { en: "// project" },
+    viewMore: { en: "View more" },
+    openSite: { en: "Visit site" },
+    viewCode: { en: "View code" },
+    close: { en: "Close" },
+    stackLabel: { en: "Stack" },
+    overview: { en: "Overview" },
+  },
+  contact: {
+    kicker: { en: "// contact" },
+    title: { en: "Let’s build something." },
+    body: {
+      en: "Open to backend and full-stack roles, in Pune or remote. The keyboard is ready for the first message.",
+    },
+    copyEmail: { en: "Copy email" },
+    openMail: { en: "Open mail" },
+    github: { en: "GitHub" },
+    linkedin: { en: "LinkedIn" },
+    emailToast: { en: "Email copied" },
+    call: { en: "Call" },
+    footer: { en: "© 2026 Saurabh Chaudhari. All rights reserved." },
+    credit: { en: "Built on Txema Albero’s open-source 3d-portfolio (MIT)" },
+  },
+  keyboard: {
+    taglines: {
+      openjdk: { en: "Home turf. Java 21 for PulseOps, Java EE in the enterprise." },
+      springboot: { en: "My default for anything that serves an API." },
+      springsecurity: { en: "JWT, RBAC and filters that say no by default." },
+      hibernate: { en: "ORM that stays fast once you read the SQL it writes." },
+      apachekafka: { en: "So a spike in one module doesn’t take down the rest." },
+      postgresql: { en: "Row-level security on 20+ tables. Fail closed." },
+      redis: { en: "Celery’s broker and the scheduler’s heartbeat." },
+      python: { en: "Second language, first choice for ML and tooling." },
+      fastapi: { en: "Async Python APIs, typed end to end." },
+      django: { en: "Batteries included, GST invoices out." },
+      react: { en: "The UI side of every SaaS I’ve shipped." },
+      typescript: { en: "Types on the client, so the API contract holds." },
+      nextdotjs: { en: "Routing, SSR and a 20-page service-center dashboard." },
+      docker: { en: "Compose files for every stack, from dev to prod." },
+      opentelemetry: { en: "If it isn’t traced, it didn’t happen." },
+    },
+  },
+} as const satisfies Record<string, Node>;
+
+// Resolve a dotted path in the dictionary for a given language.
+export function translate(path: string, lang: Lang): string {
+  const parts = path.split(".");
+  let ref: Node = DICT as unknown as Node;
+  for (const p of parts) {
+    if (isLeaf(ref)) return path;
+    ref = (ref as { [key: string]: Node })[p];
+    if (ref === undefined) return path;
+  }
+  if (isLeaf(ref)) return ref[lang] ?? path;
+  return path;
+}
