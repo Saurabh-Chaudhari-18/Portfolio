@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Sora } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import FrozenBackground from "@/components/FrozenBackground";
@@ -23,11 +24,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://saurabhbuilds.co.in"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Saurabh Chaudhari — Java Backend / Full Stack Engineer",
   description:
     "Portfolio of Saurabh Chaudhari, Java backend and full-stack engineer in Pune: Spring Boot, Kafka and PostgreSQL, plus multi-tenant SaaS built end to end.",
   authors: [{ name: "Saurabh Chaudhari" }],
   openGraph: {
+    url: "https://saurabhbuilds.co.in",
     title: "Saurabh Chaudhari — Java Backend / Full Stack Engineer",
     description:
       "Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS: PulseOps, OmniPost and a GST billing platform.",
@@ -43,9 +49,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071518",
+  themeColor: "#0a0b1e",
   colorScheme: "dark",
 };
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-V3P9ERCYD1";
 
 export default function RootLayout({
   children,
@@ -68,6 +76,18 @@ export default function RootLayout({
         className="min-h-full flex flex-col"
         suppressHydrationWarning
       >
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_ID}');
+          `}
+        </Script>
         <LanguageProvider>
           <SeasonProvider>
             <FrozenBackground />

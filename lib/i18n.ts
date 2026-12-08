@@ -34,7 +34,7 @@ export const DICT = {
     contact: { en: "Contact" },
   },
   header: {
-    availability: { en: "Open to backend roles" },
+    availability: { en: "Open to Full Stack / Java Roles" },
   },
   hero: {
     greeting: { en: "$ whoami" },
@@ -50,7 +50,7 @@ export const DICT = {
   stack: {
     kicker: { en: "// stack" },
     title: { en: "Tech Stack" },
-    hint: { en: "(hint: hover over a key)" },
+    hint: { en: "Hover any key on the 3D keyboard to inspect" },
     hintMobile: { en: "The tools I build with." },
   },
   proof: {
@@ -85,7 +85,6 @@ export const DICT = {
     emailToast: { en: "Email copied" },
     call: { en: "Call" },
     footer: { en: "© 2026 Saurabh Chaudhari. All rights reserved." },
-    credit: { en: "Built on Txema Albero’s open-source 3d-portfolio (MIT)" },
   },
   keyboard: {
     taglines: {

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102019"/><stop offset="1" stop-color="#08120E"/></linearGradient>
+<radialGradient id="glow" cx="0.75" cy="0.2" r="0.65"><stop offset="0" stop-color="#C89B54" stop-opacity="0.22"/><stop offset="1" stop-color="#C89B54" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#FDFAF6" fill-opacity="0.08"/></pattern>
+</defs>
+<rect width="1600" height="800" fill="url(#bg)"/><rect width="1600" height="800" fill="url(#dots)"/><rect width="1600" height="800" fill="url(#glow)"/>
+<text x="80" y="88" font-family="'Geist Mono', Consolas, monospace" font-size="26" fill="#D4B077">07 · boutique hospitality UI</text>
+<text x="80" y="152" font-family="Geist, 'Segoe UI', Inter, sans-serif" font-size="58" font-weight="700" fill="#FDFAF6" letter-spacing="-1">StayNest — Luxury Boutique Stays</text>
+<rect x="80" y="200" width="1440" height="535" rx="24" fill="#FDFAF6" stroke="#2D4A3A" stroke-width="3"/>
+<!-- Nav inside frame -->
+<text x="130" y="258" font-family="Georgia, serif" font-size="30" fill="#1A2E20">StayNest</text>
+<text x="580" y="256" font-family="Geist, Inter, sans-serif" font-size="17" fill="#3D4C42">Stays   ·   Destinations   ·   Concierge   ·   About</text>
+<rect x="1320" y="232" width="145" height="38" rx="14" fill="#1A2E20"/>
+<text x="1357" y="257" font-family="Geist, Inter, sans-serif" font-size="16" font-weight="600" fill="#FDFAF6">Reserve</text>
+<!-- Left editorial intro -->
+<text x="130" y="346" font-family="'Geist Mono', monospace" font-size="16" fill="#6F7D72">CURATED STAYS</text>
+<text x="130" y="408" font-family="Georgia, serif" font-size="48" fill="#1A2E20">Spaces that</text>
+<text x="130" y="460" font-family="Georgia, serif" font-size="48" fill="#1A2E20">stay with you.</text>
+<text x="130" y="512" font-family="Geist, Inter, sans-serif" font-size="18" fill="#5A695E">Thoughtful coastal villas, heritage havelis</text>
+<text x="130" y="540" font-family="Geist, Inter, sans-serif" font-size="18" fill="#5A695E">&amp; Himalayan retreats across 8 destinations.</text>
+<rect x="130" y="578" width="210" height="48" rx="14" fill="#1A2E20"/>
+<text x="166" y="608" font-family="Geist, Inter, sans-serif" font-size="17" font-weight="600" fill="#FDFAF6">Explore all stays →</text>
+<!-- Hotel cards -->
+<rect x="560" y="308" width="295" height="380" rx="22" fill="#F4EFE6" stroke="#DFD7C8" stroke-width="2"/>
+<rect x="578" y="326" width="259" height="190" rx="16" fill="#23402D"/>
+<text x="707" y="428" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#FDFAF6">Mumbai · Colaba</text>
+<text x="582" y="556" font-family="Geist, Inter, sans-serif" font-size="20" font-weight="600" fill="#1A2E20">The Colaba Verandah</text>
+<text x="582" y="590" font-family="'Geist Mono', monospace" font-size="17" fill="#6F7D72">★ 4.9 (148) · Sea View</text>
+<text x="582" y="652" font-family="Geist, Inter, sans-serif" font-size="22" font-weight="700" fill="#1A2E20">₹18,500 <tspan font-size="14" font-weight="400" fill="#6F7D72">/ night</tspan></text>
+<rect x="880" y="308" width="295" height="380" rx="22" fill="#F4EFE6" stroke="#DFD7C8" stroke-width="2"/>
+<rect x="898" y="326" width="259" height="190" rx="16" fill="#2F4E3C"/>
+<text x="1027" y="428" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#FDFAF6">North Goa · Vagator</text>
+<text x="902" y="556" font-family="Geist, Inter, sans-serif" font-size="20" font-weight="600" fill="#1A2E20">Solis Cliffside Sanctuary</text>
+<text x="902" y="590" font-family="'Geist Mono', monospace" font-size="17" fill="#6F7D72">★ 4.9 (214) · Plunge Pool</text>
+<text x="902" y="652" font-family="Geist, Inter, sans-serif" font-size="22" font-weight="700" fill="#1A2E20">₹22,900 <tspan font-size="14" font-weight="400" fill="#6F7D72">/ night</tspan></text>
+<rect x="1200" y="308" width="280" height="380" rx="22" fill="#F4EFE6" stroke="#DFD7C8" stroke-width="2"/>
+<rect x="1218" y="326" width="244" height="190" rx="16" fill="#395744"/>
+<text x="1340" y="428" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#FDFAF6">Jaipur · Haveli</text>
+<text x="1222" y="556" font-family="Geist, Inter, sans-serif" font-size="20" font-weight="600" fill="#1A2E20">Saffron Courtyard</text>
+<text x="1222" y="590" font-family="'Geist Mono', monospace" font-size="17" fill="#6F7D72">★ 4.8 (176) · Heritage</text>
+<text x="1222" y="652" font-family="Geist, Inter, sans-serif" font-size="22" font-weight="700" fill="#1A2E20">₹16,200 <tspan font-size="14" font-weight="400" fill="#6F7D72">/ night</tspan></text>
+</svg>

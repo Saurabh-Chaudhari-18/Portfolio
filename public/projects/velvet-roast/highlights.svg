@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B1810"/><stop offset="1" stop-color="#120B08"/></linearGradient>
+<radialGradient id="glow" cx="0.2" cy="0.2" r="0.65"><stop offset="0" stop-color="#E3A458" stop-opacity="0.22"/><stop offset="1" stop-color="#E3A458" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#FAEADE" fill-opacity="0.08"/></pattern>
+</defs>
+<rect width="1600" height="800" fill="url(#bg)"/><rect width="1600" height="800" fill="url(#dots)"/><rect width="1600" height="800" fill="url(#glow)"/>
+<text x="80" y="92" font-family="'Geist Mono', Consolas, monospace" font-size="28" fill="#E3A458">06 · motion &amp; choreography</text>
+<text x="80" y="164" font-family="Geist, 'Segoe UI', Inter, sans-serif" font-size="64" font-weight="700" fill="#FAEADE" letter-spacing="-1">Velvet Roast Café</text>
+<rect x="80" y="230" width="450" height="225" rx="22" fill="#231610" stroke="#A26833" stroke-width="2.5"/>
+<text x="110" y="280" font-family="'Geist Mono', monospace" font-size="22" fill="#E3A458">01 · KINETIC TYPOGRAPHY</text>
+<text x="110" y="334" font-family="Geist, Inter, sans-serif" font-size="36" font-weight="600" fill="#FAEADE">GSAP SplitText + Clip</text>
+<text x="110" y="380" font-family="Geist, Inter, sans-serif" font-size="24" fill="#E3D3BC">Character reveals &amp; tilted</text>
+<text x="110" y="414" font-family="Geist, Inter, sans-serif" font-size="24" fill="#E3D3BC">polygon wipe headlines</text>
+<rect x="575" y="230" width="450" height="225" rx="22" fill="#231610" stroke="#A26833" stroke-width="2.5"/>
+<text x="605" y="280" font-family="'Geist Mono', monospace" font-size="22" fill="#E3A458">02 · PINNED SHOWCASE</text>
+<text x="605" y="334" font-family="Geist, Inter, sans-serif" font-size="36" font-weight="600" fill="#FAEADE">Horizontal Pour Rail</text>
+<text x="605" y="380" font-family="Geist, Inter, sans-serif" font-size="24" fill="#E3D3BC">ScrollTrigger-driven horizontal</text>
+<text x="605" y="414" font-family="Geist, Inter, sans-serif" font-size="24" fill="#E3D3BC">menu cards with parallax tilt</text>
+<rect x="1070" y="230" width="450" height="225" rx="22" fill="#231610" stroke="#A26833" stroke-width="2.5"/>
+<text x="1100" y="280" font-family="'Geist Mono', monospace" font-size="22" fill="#E3A458">03 · AMBIENT VIDEO</text>
+<text x="1100" y="334" font-family="Geist, Inter, sans-serif" font-size="36" font-weight="600" fill="#FAEADE">Circle-Expand &amp; Reels</text>
+<text x="1100" y="380" font-family="Geist, Inter, sans-serif" font-size="24" fill="#E3D3BC">Scroll-scrubbed circular mask</text>
+<text x="1100" y="414" font-family="Geist, Inter, sans-serif" font-size="24" fill="#E3D3BC">&amp; hover-to-play story deck</text>
+<rect x="80" y="495" width="1440" height="225" rx="22" fill="#231610" stroke="#A26833" stroke-width="2.5"/>
+<text x="110" y="545" font-family="'Geist Mono', monospace" font-size="22" fill="#E3A458">04 · ARTISANAL REBRAND &amp; PALETTE</text>
+<text x="110" y="598" font-family="Geist, Inter, sans-serif" font-size="36" font-weight="600" fill="#FAEADE">Warm Cream, Roasted Espresso &amp; Caramel Palette</text>
+<text x="110" y="644" font-family="Geist, Inter, sans-serif" font-size="24" fill="#E3D3BC">Rebranded end-to-end with specialty Arabica &amp; matcha menu items, craft specifications,</text>
+<text x="110" y="678" font-family="Geist, Inter, sans-serif" font-size="24" fill="#E3D3BC">responsive video fallbacks, and ScrollSmoother inertia on React 19 + Tailwind v4.</text>
+</svg>

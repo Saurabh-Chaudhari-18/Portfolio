@@ -15,7 +15,8 @@ import { useIsMobile } from "@/lib/useIsMobile";
 import { SKILLS_FLAT } from "@/lib/skills";
 import type { Lang } from "@/lib/i18n";
 
-const EMAIL = "saurabh100chaudhari@gmail.com";
+const EMAIL = "saurabh@saurabhbuilds.co.in";
+const HELLO_EMAIL = "hello@saurabhbuilds.co.in";
 
 const PHONE = { display: "+91 79726 37505", tel: "+917972637505" };
 
@@ -30,7 +31,14 @@ type Localised = Record<Lang, string>;
 
 type Project = ProjectDetail & {
   align: "left" | "right";
-  section: "project1" | "project2" | "project3" | "project4";
+  section:
+    | "project1"
+    | "project2"
+    | "project3"
+    | "project4"
+    | "project5"
+    | "project6"
+    | "project7";
 };
 
 const projects: Project[] = [
@@ -131,6 +139,91 @@ const projects: Project[] = [
     badge: { en: "Sun-Net Inc. · 2025" },
     align: "right",
     section: "project4",
+  },
+  {
+    num: "05",
+    name: { en: "Véloura — Editorial E-Commerce Storefront" },
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "Zustand",
+      "Framer Motion",
+    ],
+    desc: {
+      en: "High-speed headless retail storefront featuring instant faceted filtering, URL-synced search, multi-variant product galleries and an optimistic slide-out cart drawer.",
+    },
+    details: {
+      en: "High-speed editorial storefront built with Next.js App Router, React Server Components and streaming product detail pages. Includes a responsive megamenu, Embla carousels, nuqs URL state for sub-second discovery across categories, price ranges and ratings, optimistic slide-out cart drawer updates, and standalone catalog, review and category datasets.",
+    },
+    media: [
+      "/projects/veloura/shot-1.png",
+      "/projects/veloura/shot-2.png",
+    ],
+    url: "https://veloura-commerce.vercel.app/",
+    github: "https://github.com/Saurabh-Chaudhari-18/veloura-commerce",
+    highlights: ["nextdotjs", "react", "typescript"],
+    badge: { en: "Web design · e-commerce" },
+    align: "left",
+    section: "project5",
+  },
+  {
+    num: "06",
+    name: { en: "Velvet Roast — Kinetic Café & Cold-Brew Bar" },
+    stack: [
+      "React 19",
+      "Vite",
+      "Tailwind CSS v4",
+      "GSAP",
+      "ScrollTrigger",
+      "SplitText",
+    ],
+    desc: {
+      en: "Awwwards-style kinetic scroll experience for an artisanal cold-brew café, blending SplitText character choreography, pinned horizontal menu rails and ambient video reveals.",
+    },
+    details: {
+      en: "Built on React 19, Tailwind CSS v4 and GSAP 3 (ScrollSmoother, ScrollTrigger and SplitText). Features a warm cream, roasted espresso and caramel editorial palette, full-bleed hero video transitions, a horizontal pinned signature-pour slider, craft specification counters and hover-activated story reels.",
+    },
+    media: [
+      "/projects/velvet-roast/shot-1.png",
+      "/projects/velvet-roast/shot-2.png",
+    ],
+    url: "https://velvet-roast-cafe.vercel.app/",
+    github: "https://github.com/Saurabh-Chaudhari-18/velvet-roast-cafe",
+    highlights: ["react"],
+    badge: { en: "Web design · café" },
+    align: "right",
+    section: "project6",
+  },
+  {
+    num: "07",
+    name: { en: "StayNest — Boutique Hotel & Stay Booking UI" },
+    stack: [
+      "React 19",
+      "Vite 8",
+      "Tailwind CSS v4",
+      "Framer Motion",
+      "Radix UI",
+      "React Router",
+    ],
+    desc: {
+      en: "Modern luxury hospitality and resort booking experience with editorial Cormorant Garamond typography, smart stay discovery, interactive room selection and reservation checkout.",
+    },
+    details: {
+      en: "Boutique hospitality booking experience featuring eight curated properties across Mumbai, Goa, Jaipur, Kyoto, Bali, New Delhi and Santorini. Includes rotating photo carousels, price/rating/city filtering, natural-language stay search, hotel Q&A assistant, localStorage wishlist persistence and a complete reservation-to-confirmation flow.",
+    },
+    media: [
+      "/projects/staynest/shot-1.png",
+      "/projects/staynest/shot-2.png",
+    ],
+    url: "https://staynest-stays.vercel.app/",
+    github: "https://github.com/Saurabh-Chaudhari-18/staynest-stays",
+    highlights: ["react"],
+    badge: { en: "Web design · hospitality" },
+    align: "left",
+    section: "project7",
   },
 ];
 
@@ -383,16 +476,15 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Stack — desktop relies on the 200vh scroll + sticky title while
-              the keyboard does the talking on hover. On mobile (md:) that
-              choreography is gone, so we drop the tall scroll and render a
-              real, legible skills grid with the same taglines. */}
+          {/* Stack — compact sticky dwell (145vh total, 68vh sticky track) so
+              visitors pause to hover the 3D keys, and the Tech Stack header
+              scrolls smoothly off-screen before Experience rises into view. */}
           <section
             data-kb-section="stack"
-            className="relative md:min-h-[200vh] p-6 sm:p-10 md:p-14"
+            className="relative md:min-h-[145vh] p-6 sm:p-10 md:p-14"
           >
-            <div className="relative md:h-[150vh]">
-              <div className="md:sticky md:top-28 text-center">
+            <div className="relative md:h-[68vh]">
+              <div className="md:sticky md:top-20 text-center">
                 <Reveal>
                   <p className="font-mono text-sm text-ice-400 mb-3">
                     {t("stack.kicker")}
@@ -404,10 +496,18 @@ export default function Home() {
                   </h2>
                 </Reveal>
                 <Reveal delay={120}>
-                  <p className="mt-3 text-sm sm:text-base text-ice-400">
-                    <span className="hidden md:inline">{t("stack.hint")}</span>
-                    <span className="md:hidden">{t("stack.hintMobile")}</span>
-                  </p>
+                  <div className="mt-4 flex justify-center">
+                    <p className="hidden md:inline-flex items-center gap-2 rounded-full bg-ink-1/75 backdrop-blur-md border border-ice-500/30 px-4 py-1.5 text-xs sm:text-sm text-ice-200 shadow-[0_0_24px_rgba(108,173,239,0.12)]">
+                      <span
+                        className="h-2 w-2 rounded-full bg-ice-400 animate-pulse"
+                        aria-hidden
+                      />
+                      <span>{t("stack.hint")}</span>
+                    </p>
+                    <p className="md:hidden text-sm sm:text-base text-ice-400">
+                      {t("stack.hintMobile")}
+                    </p>
+                  </div>
                 </Reveal>
               </div>
 
@@ -708,7 +808,17 @@ export default function Home() {
                       <rect x="3" y="5" width="18" height="14" rx="2" />
                       <path d="M3 7l9 6 9-6" />
                     </svg>
-                    {t("contact.copyEmail")}
+                    {EMAIL}
+                  </CopyEmail>
+                  <CopyEmail
+                    email={HELLO_EMAIL}
+                    className="frost-btn"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="M3 7l9 6 9-6" />
+                    </svg>
+                    {HELLO_EMAIL}
                   </CopyEmail>
                   <a
                     href={`mailto:${EMAIL}`}
@@ -756,7 +866,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="underline decoration-ice-700 underline-offset-4 hover:text-ice-300"
                 >
-                  {t("contact.credit")}
+                  {/* {t("contact.credit")} */}
                 </a>
               </p>
             </Reveal>

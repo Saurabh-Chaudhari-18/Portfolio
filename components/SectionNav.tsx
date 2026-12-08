@@ -21,6 +21,9 @@ export default function SectionNav() {
     { id: "project2", label: `${t("nav.project")} 02` },
     { id: "project3", label: `${t("nav.project")} 03` },
     { id: "project4", label: `${t("nav.project")} 04` },
+    { id: "project5", label: `${t("nav.project")} 05` },
+    { id: "project6", label: `${t("nav.project")} 06` },
+    { id: "project7", label: `${t("nav.project")} 07` },
     { id: "contact", label: t("nav.contact") },
   ];
 
@@ -34,23 +37,33 @@ export default function SectionNav() {
       "project2",
       "project3",
       "project4",
+      "project5",
+      "project6",
+      "project7",
       "contact",
     ];
     const els = ids.map((id) =>
       document.querySelector<HTMLElement>(`[data-kb-section="${id}"]`)
     );
+    const visiblePx = new Map<string, number>();
     const obs = new IntersectionObserver(
       (entries) => {
-        let best: { id: string; ratio: number } | null = null;
         for (const entry of entries) {
           const id = (entry.target as HTMLElement).dataset.kbSection;
           if (!id) continue;
-          const ratio = entry.intersectionRatio;
-          if (!best || ratio > best.ratio) best = { id, ratio };
+          visiblePx.set(id, entry.isIntersecting ? entry.intersectionRect.height : 0);
         }
-        if (best && best.ratio > 0) setActive(best.id);
+        let bestId: string | null = null;
+        let bestHeight = 0;
+        for (const [id, h] of visiblePx) {
+          if (h > bestHeight) {
+            bestHeight = h;
+            bestId = id;
+          }
+        }
+        if (bestId && bestHeight > 0) setActive(bestId);
       },
-      { threshold: [0.25, 0.5, 0.75] }
+      { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }
     );
     for (const el of els) if (el) obs.observe(el);
     return () => obs.disconnect();

@@ -45,16 +45,15 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     scale: 1,
   },
   stack: {
-    // Naresh's reference: keyboard lives in the lower-right, moderate
-    // isometric tilt — enough yaw to show the left face but not so much
-    // pitch that the base wall takes over the silhouette.
+    // Shifted slightly right (posX: 0.72) so the left-side 3D callout has
+    // generous breathing room without overlapping the keycaps or tray edge.
     yaw: Math.PI * 0.40,
     pitch: Math.PI * 0.14,
     roll: -Math.PI * -0.13,
-    posX: 0,
-    posY: -0.6,
-    posZ: 0,
-    scale: 1.3,
+    posX: 0.72,
+    posY: -0.62,
+    posZ: 0.1,
+    scale: 1.05,
   },
   // Project 1 — text is left-aligned, so the keyboard slides to the RIGHT,
   // near the giant "01" watermark.
@@ -93,6 +92,36 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     pitch: 0.8,
     roll: -0.3,
     posX: -1.9,
+    posY: 0.2,
+    posZ: 0,
+    scale: 0.85,
+  },
+  // Project 5 — left-aligned, keyboard right.
+  project5: {
+    yaw: 0,
+    pitch: 0.7,
+    roll: 0.2,
+    posX: 1.5,
+    posY: 0.2,
+    posZ: 0,
+    scale: 0.85,
+  },
+  // Project 6 — right-aligned, keyboard left.
+  project6: {
+    yaw: 0.5,
+    pitch: 0.8,
+    roll: -0.3,
+    posX: -1.9,
+    posY: 0.2,
+    posZ: 0,
+    scale: 0.85,
+  },
+  // Project 7 — left-aligned, keyboard right.
+  project7: {
+    yaw: 0,
+    pitch: 0.7,
+    roll: 0.2,
+    posX: 1.5,
     posY: 0.2,
     posZ: 0,
     scale: 0.85,
@@ -165,14 +194,17 @@ function useActiveSection(): [
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          visibility.set(entry.target, entry.intersectionRatio);
+          visibility.set(
+            entry.target,
+            entry.isIntersecting ? entry.intersectionRect.height : 0
+          );
         }
-        let bestRatio = 0;
+        let bestHeight = 0;
         let bestEl: HTMLElement | null = null;
         let bestSection = ref.current;
-        for (const [el, ratio] of visibility) {
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
+        for (const [el, h] of visibility) {
+          if (h > bestHeight) {
+            bestHeight = h;
             bestEl = el as HTMLElement;
             bestSection = bestEl.dataset.kbSection ?? bestSection;
           }
@@ -570,15 +602,20 @@ function Keycap({
 
   return (
     <group position={position}>
+      {/* Stationary hitbox so depressing the visual keycap (-PRESS_DEPTH) never
+          drops pointer hover on slanted outer keys like OpenTelemetry. */}
+      <mesh
+        onPointerOver={isMobile ? undefined : handleOver}
+        onPointerOut={isMobile ? undefined : handleOut}
+        onPointerDown={isMobile ? handleDown : undefined}
+        onPointerUp={isMobile ? handleUp : undefined}
+        onPointerCancel={isMobile ? handleUp : undefined}
+      >
+        <boxGeometry args={[KEYCAP_SIZE, KEYCAP_HEIGHT + 0.04, KEYCAP_SIZE]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false} />
+      </mesh>
       <group ref={pressRef}>
-        <mesh
-          geometry={geometry}
-          onPointerOver={isMobile ? undefined : handleOver}
-          onPointerOut={isMobile ? undefined : handleOut}
-          onPointerDown={isMobile ? handleDown : undefined}
-          onPointerUp={isMobile ? handleUp : undefined}
-          onPointerCancel={isMobile ? handleUp : undefined}
-        >
+        <mesh geometry={geometry} raycast={() => null}>
           <meshPhysicalMaterial
             ref={matRef}
             color={KEYCAP_COLOR}
@@ -733,6 +770,14 @@ function Keyboard({ mobile }: { mobile: boolean }) {
     return SKILLS[r]?.[c] ?? null;
   }, [hoveredKey]);
 
+  const taglineColor = useMemo(
+    () =>
+      new THREE.Color(palette.accent)
+        .lerp(new THREE.Color("#ffffff"), 0.45)
+        .getStyle(),
+    [palette.accent]
+  );
+
   const keycapY = BASE_HEIGHT / 2 + KEYCAP_HEIGHT / 2 + 0.005;
   const keycaps = [];
   for (let row = 0; row < ROWS; row++) {
@@ -788,19 +833,16 @@ function Keyboard({ mobile }: { mobile: boolean }) {
       {!mobile && activeSection === "stack" && hoveredIcon && (
         <Suspense fallback={null}>
           <group
-            //position={[-2.6, -0.5, 0.9]}
-            position={[-1.7,0,1.5]}
-            //rotation={[-0.8, Math.PI * -0.1  , Math.PI * 4.33]}
-            rotation={[-1,0.2,1.03]}
+            position={[-2.25, -0.45, 1.15]}
+            rotation={[-0.52, 0.14, 0.16]}
           >
             {/* No <Center>: Text3D renders with its first letter anchored
                 at the group's origin (X=0) and baseline at Y=0. So the first
                 letter stays fixed regardless of how long the title is. */}
             <Text3D
-              key={hoveredIcon.slug}
               font="/fonts/space_grotesk_bold.typeface.json"
-              size={0.25}
-              height={0.1}
+              size={0.19}
+              height={0.08}
               curveSegments={12}
               bevelEnabled={false}
             >
@@ -816,13 +858,13 @@ function Keyboard({ mobile }: { mobile: boolean }) {
               />
             </Text3D>
             <Text
-              position={[0, -0.05, 0]}
-              fontSize={0.12}
-              color={palette.accent}
+              position={[0, -0.06, 0]}
+              fontSize={0.115}
+              color={taglineColor}
               anchorX="left"
               anchorY="top"
-              maxWidth={2.2}
-              lineHeight={1.25}
+              maxWidth={1.65}
+              lineHeight={1.28}
               overflowWrap="break-word"
             >
               {t(`keyboard.taglines.${hoveredIcon.slug}`)}

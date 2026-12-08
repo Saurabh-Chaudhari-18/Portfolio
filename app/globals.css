@@ -1,9 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  /* Default = monsoon (teal rain over a slate night). Other themes override
+  /* Default = winter (indigo snow over a deep night). Other themes override
      these tokens via [data-season="..."] below; every UI token keeps the same
      ink/ice shape so components re-theme automatically. */
+  --background: #0a0b1e;
+  --foreground: #eceeff;
+  --ink-0: #07081a;
+  --ink-1: #0e1030;
+  --ink-2: #171a45;
+  --ink-3: #24285e;
+  --ice-50: #f6f6ff;
+  --ice-100: #e6e8ff;
+  --ice-200: #c9cdfa;
+  --ice-300: #a6acf2;
+  --ice-400: #8088e6;
+  --ice-500: #5d64cc;
+  --ice-600: #464ca3;
+  --ice-700: #333777;
+
+  --aurora-1: rgba(51, 55, 119, 0.55);
+  --aurora-2: rgba(128, 136, 230, 0.24);
+  --aurora-3: rgba(70, 76, 163, 0.3);
+  --aurora-4: rgba(201, 205, 250, 0.16);
+  --bg-top: rgba(51, 55, 119, 0.45);
+  --bg-grad-from: #0a0b20;
+  --bg-grad-mid: #0a0b1e;
+  --bg-grad-to: #060716;
+  --vignette: rgba(7, 8, 26, 0.72);
+}
+
+:root[data-season="monsoon"] {
   --background: #071518;
   --foreground: #e6f5f3;
   --ink-0: #051012;
