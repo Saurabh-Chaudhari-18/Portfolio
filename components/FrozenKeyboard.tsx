@@ -86,46 +86,6 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posZ: 0,
     scale: 0.85,
   },
-  // Project 4 — right-aligned, keyboard left.
-  project4: {
-    yaw: 0.5,
-    pitch: 0.8,
-    roll: -0.3,
-    posX: -1.9,
-    posY: 0.2,
-    posZ: 0,
-    scale: 0.85,
-  },
-  // Project 5 — left-aligned, keyboard right.
-  project5: {
-    yaw: 0,
-    pitch: 0.7,
-    roll: 0.2,
-    posX: 1.5,
-    posY: 0.2,
-    posZ: 0,
-    scale: 0.85,
-  },
-  // Project 6 — right-aligned, keyboard left.
-  project6: {
-    yaw: 0.5,
-    pitch: 0.8,
-    roll: -0.3,
-    posX: -1.9,
-    posY: 0.2,
-    posZ: 0,
-    scale: 0.85,
-  },
-  // Project 7 — left-aligned, keyboard right.
-  project7: {
-    yaw: 0,
-    pitch: 0.7,
-    roll: 0.2,
-    posX: 1.5,
-    posY: 0.2,
-    posZ: 0,
-    scale: 0.85,
-  },
   experience: {
     yaw: Math.PI * 0.3,
     pitch: Math.PI * 0.08,
@@ -134,6 +94,17 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posY: 0.05,
     posZ: 0,
     scale: 0.95,
+  },
+  // Design work — card grid fills the width; keyboard tucks into the upper
+  // right beside the heading, like the track-record pose.
+  design: {
+    yaw: 0.35,
+    pitch: 0.75,
+    roll: -0.15,
+    posX: 2.2,
+    posY: 1.15,
+    posZ: 0,
+    scale: 0.55,
   },
   // Track record — heading sits top-left and tiles fill the centre, so the
   // keyboard shrinks into the free upper-right corner.

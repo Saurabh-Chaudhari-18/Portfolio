@@ -22,6 +22,9 @@ export type ProjectDetail = {
   // simple-icons slugs from the 3D keyboard to light up + animate when
   // this project's section is active.
   highlights?: string[];
+  // Optional structured case study (Problem / What I built / Hardest
+  // decision / Result), rendered as labelled bullet lists under the intro.
+  caseStudy?: { label: string; items: string[] }[];
   // Optional screenshot/preview URLs for the carousel. When missing the
   // modal falls back to stylised placeholder slides.
   media?: string[];
@@ -128,7 +131,7 @@ export default function ProjectModal({ project, onClose }: Props) {
 
             <div className="project-modal__body">
               <p className="font-mono text-xs text-ice-400 uppercase tracking-[0.25em] mb-2">
-                {project.num} · {t("projects.kicker")}
+                {t("projects.kicker")} {project.num}
               </p>
               <h3
                 id="project-modal-title"
@@ -145,11 +148,36 @@ export default function ProjectModal({ project, onClose }: Props) {
                 {pick(project.details, lang)}
               </p>
 
+              {project.caseStudy && (
+                <div className="mb-6 space-y-5">
+                  {project.caseStudy.map((sec) => (
+                    <div key={sec.label}>
+                      <p className="font-mono text-xs text-ice-400 mb-2">
+                        {"// "}
+                        {sec.label.toLowerCase()}
+                      </p>
+                      <ul className="space-y-1.5">
+                        {sec.items.map((it) => (
+                          <li
+                            key={it}
+                            className="flex gap-3 text-ice-100 leading-relaxed"
+                          >
+                            <span className="mt-[0.65em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
+                            <span>{it}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {(project.url || project.github) && (
                 <div className="flex flex-wrap gap-3 mb-6">
                   {project.url && (
                     <a
                       href={project.url}
+                      data-track={`demo:${project.num}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="hover"
@@ -174,6 +202,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                   {project.github && (
                     <a
                       href={project.github}
+                      data-track={`code:${project.num}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="hover"

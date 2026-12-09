@@ -6,6 +6,7 @@ import CustomCursor from "@/components/CustomCursor";
 import FrozenBackground from "@/components/FrozenBackground";
 import ScrollProgress from "@/components/ScrollProgress";
 import MagneticTargets from "@/components/MagneticTargets";
+import TrackClicks from "@/components/TrackClicks";
 import SeasonProvider, {
   SEASON_BOOT_SCRIPT,
 } from "@/components/SeasonProvider";
@@ -95,6 +96,7 @@ export default function RootLayout({
             {children}
             <CustomCursor />
             <MagneticTargets />
+            <TrackClicks />
           </SeasonProvider>
         </LanguageProvider>
       </body>

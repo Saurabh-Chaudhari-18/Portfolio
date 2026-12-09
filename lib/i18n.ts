@@ -31,6 +31,7 @@ export const DICT = {
     experience: { en: "Experience" },
     proof: { en: "Track record" },
     project: { en: "Project" },
+    design: { en: "Design work" },
     contact: { en: "Contact" },
   },
   header: {
@@ -71,6 +72,13 @@ export const DICT = {
     close: { en: "Close" },
     stackLabel: { en: "Stack" },
     overview: { en: "Overview" },
+  },
+  design: {
+    kicker: { en: "// frontend & design" },
+    title: { en: "Frontend & design work" },
+    subtitle: {
+      en: "Interfaces I designed and built end to end: e-commerce, a scroll-driven café site and a hotel booking flow.",
+    },
   },
   contact: {
     kicker: { en: "// contact" },

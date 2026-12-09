@@ -16,7 +16,6 @@ import { SKILLS_FLAT } from "@/lib/skills";
 import type { Lang } from "@/lib/i18n";
 
 const EMAIL = "saurabh@saurabhbuilds.co.in";
-const HELLO_EMAIL = "hello@saurabhbuilds.co.in";
 
 const PHONE = { display: "+91 79726 37505", tel: "+917972637505" };
 
@@ -31,14 +30,9 @@ type Localised = Record<Lang, string>;
 
 type Project = ProjectDetail & {
   align: "left" | "right";
-  section:
-    | "project1"
-    | "project2"
-    | "project3"
-    | "project4"
-    | "project5"
-    | "project6"
-    | "project7";
+  // Featured case studies get a full-screen section each; "design" projects
+  // are grouped into one card grid so the page stays short.
+  section: "project1" | "project2" | "project3" | "design";
 };
 
 const projects: Project[] = [
@@ -58,8 +52,39 @@ const projects: Project[] = [
       en: "Multi-tenant APM SaaS. Connect any app through the OpenTelemetry Java agent, OTLP or REST, and watch latency, errors, logs, traces and slow SQL from one dashboard.",
     },
     details: {
-      en: "OTLP/HTTP protobuf ingestion for traces, logs and metrics, with a decompression-bomb cap on gzip, per-key rate limits and hashed, rotatable API keys, feeding per-minute aggregates with p50/p95/p99 from mergeable histograms. Tenant isolation is enforced in depth inside a Spring Boot modular monolith: per-transaction tenant context plus fail-closed PostgreSQL row-level security on 20+ tables, JWT with rotating refresh tokens and reuse detection, RBAC and audit logging. A Python FastAPI ML service detects anomalies with robust median/MAD baselines, and an incident correlator groups them into deduplicated incidents with timelines and evidence. Against an instrumented Spring Boot sample service, an injected slow-database fault opened exactly one critical incident grouping its four anomalies. 257 backend tests and 31 ML tests passing.",
+      en: 'Multi-tenant APM SaaS: connect any app through the OpenTelemetry Java agent, OTLP or REST, then watch latency, errors, logs, traces and slow SQL from one dashboard.',
     },
+    github: "https://github.com/Saurabh-Chaudhari-18/PULSEOPS",
+    caseStudy: [
+      {
+        label: "Problem",
+        items: [
+          'Teams need latency, errors, logs, traces and slow SQL per service, from any app, without one tenant ever seeing another tenant’s data.',
+        ],
+      },
+      {
+        label: "What I built",
+        items: [
+          'OTLP/HTTP protobuf ingestion for traces, logs and metrics, with a decompression-bomb cap, per-key rate limits and hashed, rotatable API keys.',
+          'Per-minute aggregates with p50/p95/p99 computed from mergeable histograms.',
+          'A Python FastAPI ML service with robust median/MAD baselines, plus an incident correlator that groups anomalies into deduplicated incidents with timelines and evidence.',
+        ],
+      },
+      {
+        label: "Hardest decision",
+        items: [
+          'Tenant isolation in depth: per-transaction tenant context in a Spring Boot modular monolith, plus fail-closed PostgreSQL row-level security on 20+ tables. A bug in app code returns nothing, never someone else’s rows.',
+          'JWT with rotating refresh tokens and reuse detection, RBAC and audit logging.',
+        ],
+      },
+      {
+        label: "Result",
+        items: [
+          'Against an instrumented Spring Boot service, an injected slow-database fault opened exactly one critical incident grouping its four anomalies.',
+          '257 backend tests (JUnit 5, Mockito, PostgreSQL integration) and 31 ML tests passing.',
+        ],
+      },
+    ],
     media: [
       "/projects/pulseops/request-path.svg",
       "/projects/pulseops/safeguards.svg",
@@ -86,8 +111,39 @@ const projects: Project[] = [
       en: "Built end to end for a client: agencies manage brands, route posts through approval, then schedule or publish to Facebook, Instagram and LinkedIn.",
     },
     details: {
-      en: "Every approval is bound to a fingerprint of the caption and media IDs, so any later edit invalidates it and cancels queued jobs; a status state machine enforces approver ≠ creator. The publishing pipeline (Celery Beat scan every minute, row-locked finalizer, commit barrier and a needs-review state for unknown outcomes) prevents double-publishing and reports partial success per account. Meta Graph API OAuth with appsecret_proof and signed webhooks, Fernet-encrypted social tokens, workspace multi-tenancy and RBAC, rotating HttpOnly refresh cookies with CSRF protection, an append-only audit log and upload hardening. Every P0/P1 finding from a full product audit is fixed, including two concurrency paths that could skip or double-post a scheduled post. 241 backend tests, Playwright E2E across Chromium, Firefox, WebKit, Edge and mobile, GitHub Actions CI and a Docker Compose production stack with Caddy TLS, nightly backups and Sentry.",
+      en: 'B2B social media SaaS built end to end for a client: agencies manage brands, route posts through approval, then schedule or publish to Facebook, Instagram and LinkedIn.',
     },
+    github: "https://github.com/Saurabh-Chaudhari-18/omnipost",
+    caseStudy: [
+      {
+        label: "Problem",
+        items: [
+          'Agencies need client sign-off before anything goes out, and every scheduled post must publish exactly once, on every account.',
+        ],
+      },
+      {
+        label: "What I built",
+        items: [
+          'Approval workflow with an enforced status state machine and approver ≠ creator separation of duties.',
+          'No-login client approval links, deadlines with email reminders, a printable approval certificate and a staff admin console.',
+          'Meta Graph API OAuth with appsecret_proof and signed webhooks, Fernet-encrypted tokens, workspace multi-tenancy, RBAC and an append-only audit log.',
+        ],
+      },
+      {
+        label: "Hardest decision",
+        items: [
+          'Approvals are bound to a fingerprint of the caption and media IDs, so any later edit invalidates the approval and cancels queued jobs.',
+          'Publishing uses a row-locked finalizer, a commit barrier and a needs-review state for unknown outcomes instead of blind retries, so nothing double-posts.',
+        ],
+      },
+      {
+        label: "Result",
+        items: [
+          'Every P0/P1 finding from a full product audit fixed, including two concurrency paths that could skip or double-post.',
+          '241 backend tests on real PostgreSQL and Redis, Playwright E2E on five browsers, GitHub Actions CI, and a Docker Compose stack with Caddy TLS, nightly backups and Sentry.',
+        ],
+      },
+    ],
     media: [
       "/projects/omnipost/request-path.svg",
       "/projects/omnipost/safeguards.svg",
@@ -113,8 +169,37 @@ const projects: Project[] = [
       en: "Production multi-tenant SaaS for computer and laptop service centers, delivered for a paying client: job intake, diagnostics, GST invoicing and delivery across 20+ pages.",
     },
     details: {
-      en: "JWT authentication, RBAC with database-driven permissions, Fernet encryption for customer PII and a job-status state machine with enforced transitions. GST-compliant billing with automatic CGST/SGST/IGST split, PDF invoices, Excel exports, GSTR-1/3B reports and sequential branch-scoped invoice numbering. Inventory race conditions are prevented with row-level PostgreSQL locking (SELECT … FOR UPDATE, the same pessimistic-locking pattern as JPA/Hibernate). Tested with Pytest, Vitest, React Testing Library and Playwright.",
+      en: 'Production multi-tenant SaaS for computer and laptop service centers, delivered for a paying client: job intake, diagnostics, GST invoicing and delivery across 20+ pages.',
     },
+    github: "https://github.com/Saurabh-Chaudhari-18/Service_center_management",
+    caseStudy: [
+      {
+        label: "Problem",
+        items: [
+          'Repair shops run intake, diagnostics, GST invoicing and delivery across branches, and every invoice has to be tax-compliant.',
+        ],
+      },
+      {
+        label: "What I built",
+        items: [
+          'Django REST + Next.js platform with JWT, database-driven RBAC, Fernet-encrypted customer PII and a job-status state machine with enforced transitions.',
+          'GST billing with automatic CGST/SGST/IGST split, PDF invoices, Excel exports, GSTR-1/3B reports and sequential branch-scoped invoice numbers.',
+        ],
+      },
+      {
+        label: "Hardest decision",
+        items: [
+          'Pessimistic row locking (SELECT … FOR UPDATE) for inventory rather than optimistic retries: a lost race here means selling stock you don’t have.',
+        ],
+      },
+      {
+        label: "Result",
+        items: [
+          'Live with a paying client.',
+          'Tested with Pytest, Vitest, React Testing Library and Playwright.',
+        ],
+      },
+    ],
     media: [
       "/projects/service-center/request-path.svg",
       "/projects/service-center/safeguards.svg",
@@ -127,21 +212,6 @@ const projects: Project[] = [
   },
   {
     num: "04",
-    name: { en: "Real-time Service Outage Tracker" },
-    stack: ["Java", "Spring Boot", "Hibernate", "Struts2", "JMeter", "Jenkins", "AWS EC2"],
-    desc: {
-      en: "Led end-to-end development of a real-time service outage tracking application at Sun-Net, from architecture diagrams and data-flow charts to database schema design.",
-    },
-    details: {
-      en: "Built on the team’s Java EE stack (Spring Boot, Hibernate and Struts2 with JSP and jQuery frontends). I owned the architecture diagrams, data-flow charts and schema design, then delivered it through Git + Jenkins CI/CD to AWS EC2. Alongside it I engineered a Fetch Bulk Action for legacy Struts2 modules that cut redundant database calls on high-traffic screens, and ran multi-user JMeter load tests on production-scale scenarios, fixing the bottlenecks they exposed.",
-    },
-    highlights: ["openjdk", "springboot", "hibernate"],
-    badge: { en: "Sun-Net Inc. · 2025" },
-    align: "right",
-    section: "project4",
-  },
-  {
-    num: "05",
     name: { en: "Véloura — Editorial E-Commerce Storefront" },
     stack: [
       "Next.js",
@@ -169,10 +239,10 @@ const projects: Project[] = [
     highlights: ["nextdotjs", "react", "typescript"],
     badge: { en: "Web design · e-commerce" },
     align: "left",
-    section: "project5",
+    section: "design",
   },
   {
-    num: "06",
+    num: "05",
     name: { en: "Velvet Roast — Kinetic Café & Cold-Brew Bar" },
     stack: [
       "React 19",
@@ -199,10 +269,10 @@ const projects: Project[] = [
     highlights: ["react"],
     badge: { en: "Web design · café" },
     align: "right",
-    section: "project6",
+    section: "design",
   },
   {
-    num: "07",
+    num: "06",
     name: { en: "StayNest — Boutique Hotel & Stay Booking UI" },
     stack: [
       "React 19",
@@ -229,9 +299,12 @@ const projects: Project[] = [
     highlights: ["react"],
     badge: { en: "Web design · hospitality" },
     align: "left",
-    section: "project7",
+    section: "design",
   },
 ];
+
+const featured = projects.filter((p) => p.section !== "design");
+const designWork = projects.filter((p) => p.section === "design");
 
 const experiences: Array<{
   role: Localised;
@@ -349,6 +422,7 @@ export default function Home() {
             <span className="hidden md:inline-flex">
             <a
               href={LINKS.github}
+                  data-track="github"
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="hover"
@@ -407,6 +481,7 @@ export default function Home() {
               >
                 <a
                   href="/cv.pdf"
+                  data-track="cv"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -440,6 +515,7 @@ export default function Home() {
                 <div className="basis-full h-0 md:hidden" aria-hidden />
                 <a
                   href={LINKS.linkedin}
+                  data-track="linkedin"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -453,6 +529,7 @@ export default function Home() {
                 </a>
                 <a
                   href={LINKS.github}
+                  data-track="github"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -681,7 +758,7 @@ export default function Home() {
           </section>
 
           {/* Projects */}
-          {projects.map((p) => (
+          {featured.map((p) => (
             <section
               key={p.num}
               data-kb-section={p.section}
@@ -753,8 +830,8 @@ export default function Home() {
                   <div
                     className={
                       p.align === "right"
-                        ? "flex md:justify-end pointer-events-auto"
-                        : "flex pointer-events-auto"
+                        ? "flex flex-wrap gap-3 md:justify-end pointer-events-auto"
+                        : "flex flex-wrap gap-3 pointer-events-auto"
                     }
                   >
                     <button
@@ -778,11 +855,124 @@ export default function Home() {
                         <path d="M5 12h14M13 5l7 7-7 7" />
                       </svg>
                     </button>
+                    {p.github && (
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track={`code:${p.num}`}
+                        data-cursor="hover"
+                        className="frost-btn"
+                      >
+                        {t("projects.viewCode")}
+                      </a>
+                    )}
+                    {p.url && (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track={`demo:${p.num}`}
+                        data-cursor="hover"
+                        className="frost-btn"
+                      >
+                        {t("projects.openSite")}
+                      </a>
+                    )}
                   </div>
                 </Reveal>
               </div>
             </section>
           ))}
+
+          {/* Frontend & design work — three UI builds as one compact grid so
+              the backend case studies above stay the headline. */}
+          <section
+            data-kb-section="design"
+            data-kb-highlights="react,typescript,nextdotjs"
+            className="relative p-6 sm:p-10 md:p-14 py-24"
+          >
+            <div className="max-w-6xl mx-auto">
+              <Reveal>
+                <p className="font-mono text-sm text-ice-400 mb-3">
+                  {t("design.kicker")}
+                </p>
+              </Reveal>
+              <Reveal delay={80}>
+                <h2 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] text-ice-50 leading-[1]">
+                  {t("design.title")}
+                </h2>
+              </Reveal>
+              <Reveal delay={140}>
+                <p className="mt-3 text-ice-300 max-w-2xl">{t("design.subtitle")}</p>
+              </Reveal>
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+                {designWork.map((p, i) => (
+                  <Reveal
+                    key={p.num}
+                    delay={i * 90}
+                    as="article"
+                    className="flex flex-col rounded-2xl overflow-hidden bg-ink-1/80 backdrop-blur-md border border-ink-3 pointer-events-auto"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActiveProject(p)}
+                      data-cursor="hover"
+                      className="block aspect-[16/9] overflow-hidden bg-ink-2"
+                      aria-label={`${t("projects.viewMore")}: ${pick(p.name, lang)}`}
+                    >
+                      {p.media?.[0] && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={p.media[0]}
+                          alt=""
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.04]"
+                        />
+                      )}
+                    </button>
+                    <div className="flex flex-col flex-1 p-5">
+                      <h3 className="text-xl font-semibold text-ice-50 leading-snug">
+                        {pick(p.name, lang)}
+                      </h3>
+                      <p className="mt-2 text-sm text-ice-200 leading-relaxed flex-1">
+                        {pick(p.desc, lang)}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {p.stack.slice(0, 4).map((s) => (
+                          <span key={s} className="frost-chip">
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setActiveProject(p)}
+                          data-cursor="hover"
+                          className="frost-btn !py-1.5 !px-3 !text-xs"
+                        >
+                          {t("projects.viewMore")}
+                        </button>
+                        {p.url && (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-track={`demo:${p.num}`}
+                            data-cursor="hover"
+                            className="frost-btn !py-1.5 !px-3 !text-xs"
+                          >
+                            {t("projects.openSite")}
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
 
           {/* Contact — copy pinned to the left so the (large, hero-posed)
               keyboard on the right has room to bob its random keys. */}
@@ -816,18 +1006,9 @@ export default function Home() {
                     </svg>
                     {EMAIL}
                   </CopyEmail>
-                  <CopyEmail
-                    email={HELLO_EMAIL}
-                    className="frost-btn"
-                  >
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="M3 7l9 6 9-6" />
-                    </svg>
-                    {HELLO_EMAIL}
-                  </CopyEmail>
                   <a
                     href={`mailto:${EMAIL}`}
+                    data-track="email"
                     data-cursor="hover"
                     className="frost-btn"
                   >
@@ -835,6 +1016,7 @@ export default function Home() {
                   </a>
                   <a
                     href={LINKS.github}
+                  data-track="github"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"
@@ -844,6 +1026,7 @@ export default function Home() {
                   </a>
                   <a
                     href={LINKS.linkedin}
+                  data-track="linkedin"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"
@@ -853,6 +1036,7 @@ export default function Home() {
                   </a>
                   <a
                     href={`tel:${PHONE.tel}`}
+                    data-track="phone"
                     data-cursor="hover"
                     className="frost-btn"
                   >
