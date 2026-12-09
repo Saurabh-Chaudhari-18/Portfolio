@@ -12,7 +12,7 @@
 <text x="80" y="346" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="28" fill="#A6C5E4">backend tests passing</text>
 <text x="448" y="300" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="88" font-weight="500" fill="#EEF4FB">31</text>
 <text x="448" y="346" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="28" fill="#A6C5E4">ML tests passing</text>
-<text x="815" y="300" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="88" font-weight="500" fill="#EEF4FB">20+</text>
+<text x="815" y="300" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="88" font-weight="500" fill="#EEF4FB">33</text>
 <text x="815" y="346" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="28" fill="#A6C5E4">tables under RLS</text>
 <text x="1182" y="300" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="88" font-weight="500" fill="#EEF4FB">4→1</text>
 <text x="1182" y="346" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="28" fill="#A6C5E4">anomalies grouped into</text>

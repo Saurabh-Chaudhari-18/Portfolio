@@ -73,7 +73,7 @@ const projects: Project[] = [
       {
         label: "Hardest decision",
         items: [
-          'Tenant isolation in depth: per-transaction tenant context in a Spring Boot modular monolith, plus fail-closed PostgreSQL row-level security on 20+ tables. A bug in app code returns nothing, never someone else’s rows.',
+          'Tenant isolation in depth: per-transaction tenant context in a Spring Boot modular monolith, plus fail-closed PostgreSQL row-level security on 33 tables. A bug in app code returns nothing, never someone else’s rows.',
           'JWT with rotating refresh tokens and reuse detection, RBAC and audit logging.',
         ],
       },
@@ -139,7 +139,7 @@ const projects: Project[] = [
         label: "Result",
         items: [
           'Every P0/P1 finding from a full product audit fixed, including two concurrency paths that could skip or double-post.',
-          '241 backend tests on real PostgreSQL and Redis, Playwright E2E on five browsers, GitHub Actions CI, and a Docker Compose stack with Caddy TLS, nightly backups and Sentry.',
+          '241 backend tests on real PostgreSQL and Redis, Playwright E2E on five browser configurations, and a Docker Compose deployment stack with Caddy TLS, daily backups and Sentry.',
         ],
       },
     ],
@@ -181,7 +181,7 @@ const projects: Project[] = [
       {
         label: "What I built",
         items: [
-          'Django REST + Next.js platform with JWT, database-driven RBAC, Fernet-encrypted customer PII and a job-status state machine with enforced transitions.',
+          'Django REST + Next.js platform with JWT, database-driven RBAC, tenant isolation through PostgreSQL row-level security, Fernet-encrypted device and BIOS passwords, and a job-status state machine with enforced transitions.',
           'GST billing with automatic CGST/SGST/IGST split, PDF invoices, Excel exports, GSTR-1/3B reports and sequential branch-scoped invoice numbers.',
         ],
       },
@@ -195,7 +195,7 @@ const projects: Project[] = [
         label: "Result",
         items: [
           'Live with a paying client.',
-          'Tested with Pytest, Vitest, React Testing Library and Playwright.',
+          'About 275 backend tests (including tenant-isolation, concurrency and RBAC checks) and 41 Vitest test files, run in CI on every push.',
         ],
       },
     ],
@@ -353,7 +353,7 @@ const PROOF: Array<{ value: string; label: string; source: string }> = [
   { value: "257", label: "backend tests passing", source: "PulseOps" },
   { value: "31", label: "ML tests passing", source: "PulseOps" },
   { value: "241", label: "backend tests on real PostgreSQL and Redis", source: "OmniPost" },
-  { value: "20+", label: "tables under fail-closed row-level security", source: "PulseOps" },
+  { value: "33", label: "tables under fail-closed row-level security", source: "PulseOps" },
   { value: "5", label: "browsers in Playwright end-to-end tests", source: "OmniPost" },
   { value: "0", label: "open P0/P1 findings after a full audit", source: "OmniPost" },
 ];

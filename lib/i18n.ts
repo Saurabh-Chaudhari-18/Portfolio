@@ -101,7 +101,7 @@ export const DICT = {
       springsecurity: { en: "JWT, RBAC and filters that say no by default." },
       hibernate: { en: "ORM that stays fast once you read the SQL it writes." },
       apachekafka: { en: "So a spike in one module doesn’t take down the rest." },
-      postgresql: { en: "Row-level security on 20+ tables. Fail closed." },
+      postgresql: { en: "Row-level security on 33 tables. Fail closed." },
       redis: { en: "Celery’s broker and the scheduler’s heartbeat." },
       python: { en: "Second language, first choice for ML and tooling." },
       fastapi: { en: "Async Python APIs, typed end to end." },

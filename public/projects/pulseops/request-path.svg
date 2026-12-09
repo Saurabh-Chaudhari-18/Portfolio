@@ -27,8 +27,8 @@
 <rect x="80" y="520" width="440" height="200" rx="22" fill="#0F2240" stroke="#2D5487" stroke-width="2.5"/>
 <text x="108" y="568" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="24" fill="#6CADEF">04</text>
 <text x="108" y="620" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="38" font-weight="600" fill="#EEF4FB">PostgreSQL 16</text>
-<text x="108" y="662" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="27" fill="#A6C5E4">RLS on 20+ tables ·</text>
-<text x="108" y="694" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="27" fill="#A6C5E4">mergeable histograms</text>
+<text x="108" y="662" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="27" fill="#A6C5E4">RLS on 33 tables · mergeable</text>
+<text x="108" y="694" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="27" fill="#A6C5E4">histograms</text>
 <line x1="526" y1="620" x2="570" y2="620" stroke="#6CADEF" stroke-width="4" marker-end="url(#arr)"/>
 <rect x="580" y="520" width="440" height="200" rx="22" fill="#0F2240" stroke="#2D5487" stroke-width="2.5"/>
 <text x="608" y="568" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="24" fill="#6CADEF">05</text>
