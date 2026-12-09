@@ -65,5 +65,9 @@ export const SEASONS: SeasonPalette[] = [
 export const DEFAULT_SEASON: SeasonId = "winter";
 
 export function getPalette(id: SeasonId): SeasonPalette {
-  return SEASONS.find((s) => s.id === id) ?? SEASONS[0];
+  return (
+    SEASONS.find((s) => s.id === id) ??
+    SEASONS.find((s) => s.id === DEFAULT_SEASON) ??
+    SEASONS[0]
+  );
 }

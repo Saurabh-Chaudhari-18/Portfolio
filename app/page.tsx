@@ -159,8 +159,10 @@ const projects: Project[] = [
       en: "High-speed editorial storefront built with Next.js App Router, React Server Components and streaming product detail pages. Includes a responsive megamenu, Embla carousels, nuqs URL state for sub-second discovery across categories, price ranges and ratings, optimistic slide-out cart drawer updates, and standalone catalog, review and category datasets.",
     },
     media: [
-      "/projects/veloura/shot-1.png",
-      "/projects/veloura/shot-2.png",
+      "/projects/veloura/shot-1.webp",
+      "/projects/veloura/shot-2.webp",
+      "/projects/veloura/preview.svg",
+      "/projects/veloura/highlights.svg",
     ],
     url: "https://veloura-commerce.vercel.app/",
     github: "https://github.com/Saurabh-Chaudhari-18/veloura-commerce",
@@ -187,8 +189,10 @@ const projects: Project[] = [
       en: "Built on React 19, Tailwind CSS v4 and GSAP 3 (ScrollSmoother, ScrollTrigger and SplitText). Features a warm cream, roasted espresso and caramel editorial palette, full-bleed hero video transitions, a horizontal pinned signature-pour slider, craft specification counters and hover-activated story reels.",
     },
     media: [
-      "/projects/velvet-roast/shot-1.png",
-      "/projects/velvet-roast/shot-2.png",
+      "/projects/velvet-roast/shot-1.webp",
+      "/projects/velvet-roast/shot-2.webp",
+      "/projects/velvet-roast/preview.svg",
+      "/projects/velvet-roast/highlights.svg",
     ],
     url: "https://velvet-roast-cafe.vercel.app/",
     github: "https://github.com/Saurabh-Chaudhari-18/velvet-roast-cafe",
@@ -215,8 +219,10 @@ const projects: Project[] = [
       en: "Boutique hospitality booking experience featuring eight curated properties across Mumbai, Goa, Jaipur, Kyoto, Bali, New Delhi and Santorini. Includes rotating photo carousels, price/rating/city filtering, natural-language stay search, hotel Q&A assistant, localStorage wishlist persistence and a complete reservation-to-confirmation flow.",
     },
     media: [
-      "/projects/staynest/shot-1.png",
-      "/projects/staynest/shot-2.png",
+      "/projects/staynest/shot-1.webp",
+      "/projects/staynest/shot-2.webp",
+      "/projects/staynest/preview.svg",
+      "/projects/staynest/highlights.svg",
     ],
     url: "https://staynest-stays.vercel.app/",
     github: "https://github.com/Saurabh-Chaudhari-18/staynest-stays",
@@ -858,16 +864,6 @@ export default function Home() {
             <Reveal delay={320}>
               <p className="mt-14 text-[11px] uppercase tracking-[0.25em] text-ice-400">
                 {t("contact.footer")}
-              </p>
-              <p className="mt-2 text-xs text-ice-500 pointer-events-auto">
-                <a
-                  href="https://github.com/Txemalon/3d-portfolio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-ice-700 underline-offset-4 hover:text-ice-300"
-                >
-                  {/* {t("contact.credit")} */}
-                </a>
               </p>
             </Reveal>
           </section>
