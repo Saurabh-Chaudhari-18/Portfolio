@@ -54,6 +54,33 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+// Structured data for search engines: who this site is about and where else
+// they appear, so a search for the name can show a rich result.
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Saurabh Chaudhari",
+  url: "https://saurabhbuilds.co.in",
+  image: "https://saurabhbuilds.co.in/opengraph-image.png",
+  jobTitle: "Java Backend / Full Stack Engineer",
+  email: "mailto:saurabh@saurabhbuilds.co.in",
+  address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
+  worksFor: { "@type": "Organization", name: "TRUEBLUE IT Consulting Services" },
+  alumniOf: [
+    { "@type": "EducationalOrganization", name: "Centre for Development of Advanced Computing (C-DAC)" },
+    { "@type": "CollegeOrUniversity", name: "R C Patel Institute of Technology, Shirpur" },
+  ],
+  knowsAbout: [
+    "Java", "Spring Boot", "Spring Security", "Hibernate", "Apache Kafka",
+    "PostgreSQL", "Row-level security", "Python", "FastAPI", "Django REST Framework",
+    "React", "TypeScript", "Next.js", "Docker", "OpenTelemetry",
+  ],
+  sameAs: [
+    "https://github.com/Saurabh-Chaudhari-18",
+    "https://www.linkedin.com/in/saurabh-chaudhari18",
+  ],
+};
+
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-V3P9ERCYD1";
 
 export default function RootLayout({
@@ -72,6 +99,10 @@ export default function RootLayout({
             season + language — avoids a flash of the default values. */}
         <script dangerouslySetInnerHTML={{ __html: SEASON_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
       </head>
       <body
         className="min-h-full flex flex-col"

@@ -1,5 +1,9 @@
 # Saurabh Chaudhari — Portfolio
 
+[![CI](https://github.com/Saurabh-Chaudhari-18/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Saurabh-Chaudhari-18/Portfolio/actions/workflows/ci.yml)
+
+Live: <https://saurabhbuilds.co.in>
+
 Personal portfolio of Saurabh Chaudhari, Java backend / full-stack engineer (Pune, India).
 An interactive 3D keyboard of the stack I work with (graphite keycaps that light up per
 project), four themes named after Indian seasons (Monsoon rain, Summer dust, Winter snow,
@@ -20,6 +24,14 @@ copyright notice is kept in [LICENSE](LICENSE).
 npm install
 npm run dev      # http://localhost:3000
 npm run build && npm start
+```
+
+Checks (the same ones CI runs on every push):
+
+```bash
+npm run typecheck
+npm run lint
+npm run build && npm run test:e2e   # Playwright smoke test, desktop + mobile
 ```
 
 Docker: `docker build -t portfolio . && docker run -p 3000:3000 portfolio`

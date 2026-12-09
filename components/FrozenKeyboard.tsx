@@ -263,6 +263,24 @@ function createExtrudedBox(
   return geometry;
 }
 
+// Small deterministic PRNG (FNV-1a hash of the seed string -> mulberry32),
+// used for per-key animation variety without impure Math.random() in render.
+function seededRandom(seed: string): () => number {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 // Keycaps are dark graphite; logos whose brand colour is near-black would
 // vanish on them, so those are drawn in a light tone instead.
 const KEYCAP_COLOR = "#23272f";
@@ -453,17 +471,18 @@ function Keycap({
   const matRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const baseEmissive = 0.3;
 
-  // Each key gets its own random frequency + phase, stable across re-renders
-  // so every keycap's random bob feels independent (no synchronised wave).
-  // Sampled once at mount.
-  const randomBob = useMemo(
-    () => ({
-      freq: 0.6 + Math.random() * 0.6, // 0.6..1.2 Hz-ish
-      phase: Math.random() * Math.PI * 2,
-      threshold: 0.45 + Math.random() * 0.2, // 0.45..0.65 — higher = rarer pop
-    }),
-    []
-  );
+  // Each key gets its own frequency + phase so every keycap's idle bob feels
+  // independent (no synchronised wave). Derived deterministically from the
+  // key's slug rather than Math.random(), so render stays pure and the same
+  // key always behaves the same way.
+  const randomBob = useMemo(() => {
+    const r = seededRandom(icon.slug);
+    return {
+      freq: 0.6 + r() * 0.6, // 0.6..1.2 Hz-ish
+      phase: r() * Math.PI * 2,
+      threshold: 0.45 + r() * 0.2, // 0.45..0.65 — higher = rarer pop
+    };
+  }, [icon.slug]);
 
   const iconTexture = useMemo(
     () => makeIconTexture(icon.path, readableIconColor(icon.hex)),
