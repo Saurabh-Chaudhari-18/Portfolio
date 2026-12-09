@@ -113,7 +113,6 @@ const projects: Project[] = [
     details: {
       en: 'B2B social media SaaS built end to end for a client: agencies manage brands, route posts through approval, then schedule or publish to Facebook, Instagram and LinkedIn.',
     },
-    github: "https://github.com/Saurabh-Chaudhari-18/omnipost",
     caseStudy: [
       {
         label: "Problem",
@@ -149,7 +148,7 @@ const projects: Project[] = [
       "/projects/omnipost/safeguards.svg",
     ],
     highlights: ["fastapi", "python", "postgresql", "redis", "react", "typescript"],
-    badge: { en: "Freelance · client project" },
+    badge: { en: "Freelance · client project · code private" },
     align: "right",
     section: "project2",
   },
