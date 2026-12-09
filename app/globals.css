@@ -185,14 +185,13 @@ body {
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
-  will-change: transform, width, height, background;
+  will-change: transform;
   background: radial-gradient(
     closest-side,
     rgba(207, 224, 242, 0.22),
     rgba(122, 166, 208, 0.1) 45%,
     transparent 70%
   );
-  filter: blur(2px);
   transition: opacity 220ms ease,
     width 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
     height 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -229,8 +228,8 @@ body {
     radial-gradient(900px 700px at 18% 28%, var(--aurora-1), transparent 65%),
     radial-gradient(800px 600px at 82% 70%, var(--aurora-2), transparent 70%),
     radial-gradient(700px 600px at 50% 110%, var(--aurora-3), transparent 70%);
-  filter: blur(20px);
   animation: aurora-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
   opacity: 0.85;
   transition: background 600ms ease;
 }
@@ -239,8 +238,8 @@ body {
     radial-gradient(700px 500px at 70% 20%, var(--aurora-4), transparent 60%),
     radial-gradient(600px 600px at 30% 80%, var(--aurora-1), transparent 70%);
   animation: aurora-drift-2 34s ease-in-out infinite alternate;
-  mix-blend-mode: screen;
-  opacity: 0.6;
+  will-change: transform;
+  opacity: 0.45;
   transition: background 600ms ease;
 }
 @keyframes aurora-drift {
@@ -259,10 +258,9 @@ body {
 }
 
 .frozen-grain {
-  opacity: 0.06;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
   background-size: 220px 220px;
-  mix-blend-mode: overlay;
 }
 
 /* ─── Reveal-on-scroll ────────────────────────────────────────────────── */
@@ -273,6 +271,8 @@ body {
   transition:
     opacity var(--reveal-duration, 700ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms),
     transform var(--reveal-duration, 700ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+.reveal:not(.reveal-in) {
   will-change: opacity, transform;
 }
 .reveal.reveal-in {
@@ -304,11 +304,9 @@ body {
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.005em;
-  background: rgba(19, 31, 58, 0.55);
+  background: color-mix(in srgb, var(--ink-2) 88%, transparent);
   color: var(--ice-100);
   border: 1px solid rgba(166, 197, 228, 0.2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
   isolation: isolate;
   transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
@@ -385,11 +383,9 @@ body {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.625rem;
-  background: rgba(19, 31, 58, 0.55);
+  background: color-mix(in srgb, var(--ink-2) 88%, transparent);
   color: var(--ice-100);
   border: 1px solid rgba(166, 197, 228, 0.2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
   transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 240ms ease, color 240ms ease, background 240ms ease,
@@ -415,10 +411,8 @@ body {
   padding: 0.3rem 0.65rem;
   border-radius: 9999px;
   color: var(--ice-100);
-  background: rgba(19, 31, 58, 0.55);
+  background: color-mix(in srgb, var(--ink-2) 88%, transparent);
   border: 1px solid rgba(166, 197, 228, 0.18);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   transition: transform 220ms ease, border-color 220ms ease,
     color 220ms ease, background 220ms ease;
 }
@@ -426,7 +420,7 @@ body {
   transform: translateY(-1px);
   border-color: rgba(207, 224, 242, 0.55);
   color: var(--ice-50);
-  background: rgba(31, 72, 116, 0.55);
+  background: color-mix(in srgb, var(--ice-700) 70%, transparent);
 }
 
 /* ─── Status pill ─────────────────────────────────────────────────────── */
@@ -772,4 +766,16 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .caret { animation: none; }
+}
+
+/* 3D keyboard fades in once its lazily loaded chunk has mounted. */
+.kb-fade-in {
+  animation: kb-fade-in 700ms ease-out both;
+}
+@keyframes kb-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb-fade-in { animation: none; }
 }

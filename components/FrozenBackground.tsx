@@ -94,14 +94,16 @@ export default function FrozenBackground() {
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Soft dots and streaks look the same at 1x; rendering at 2x quadruples
+    // the fill cost of a full-screen canvas every frame.
+    const dpr = 1;
     let w = window.innerWidth;
     let h = window.innerHeight;
     let parts: Particle[] = [];
 
     const seed = () => {
       const density = motion === "rain" ? 11000 : 18000;
-      const target = Math.min(170, Math.max(50, Math.floor((w * h) / density)));
+      const target = Math.min(120, Math.max(40, Math.floor((w * h) / density)));
       parts = Array.from({ length: target }, () => spawn(motion, w, h, true));
     };
 

@@ -1,7 +1,31 @@
 "use client";
 
-import { useState } from "react";
-import FrozenKeyboard from "@/components/FrozenKeyboard";
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+
+// The 3D scene (three.js, ~1.1 MB of JS) is split into its own chunk and only
+// mounted once the browser is idle after first paint, so the text and buttons
+// appear immediately and the keyboard fades in a moment later.
+const FrozenKeyboard = dynamic(() => import("@/components/FrozenKeyboard"), {
+  ssr: false,
+});
+
+function useIdleMount(): boolean {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setReady(true), { timeout: 1200 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => setReady(true), 300);
+    return () => window.clearTimeout(t);
+  }, []);
+  return ready;
+}
 import SmoothScroll from "@/components/smooth-scroll";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/SectionNav";
@@ -383,6 +407,7 @@ function HeroWord({
 export default function Home() {
   const { t, lang } = useLanguage();
   const isMobile = useIsMobile();
+  const show3d = useIdleMount();
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   return (
@@ -391,8 +416,8 @@ export default function Home() {
         {/* Desktop: persistent 3D scene fullscreen behind content. On mobile
             the canvas lives inside the hero instead (see below) so it scrolls
             away and the rest of the page is clean, fast 2D. */}
-        {!isMobile && (
-          <div className="fixed inset-0 z-0">
+        {!isMobile && show3d && (
+          <div className="fixed inset-0 z-0 kb-fade-in">
             <FrozenKeyboard />
           </div>
         )}
@@ -448,7 +473,11 @@ export default function Home() {
                 with it) and takes pointer events so keycaps are tappable. */}
             {isMobile && (
               <div className="w-full h-[34vh] mt-12 -mb-4 pointer-events-auto">
-                <FrozenKeyboard mobile />
+                {show3d && (
+                  <div className="w-full h-full kb-fade-in">
+                    <FrozenKeyboard mobile />
+                  </div>
+                )}
               </div>
             )}
             <div className="mt-2 md:mt-20">
@@ -579,7 +608,7 @@ export default function Home() {
                 </Reveal>
                 <Reveal delay={120}>
                   <div className="mt-4 flex justify-center">
-                    <p className="hidden md:inline-flex items-center gap-2 rounded-full bg-ink-1/75 backdrop-blur-md border border-ice-500/30 px-4 py-1.5 text-xs sm:text-sm text-ice-200 shadow-[0_0_24px_rgba(108,173,239,0.12)]">
+                    <p className="hidden md:inline-flex items-center gap-2 rounded-full bg-ink-1/90 border border-ice-500/30 px-4 py-1.5 text-xs sm:text-sm text-ice-200 shadow-[0_0_24px_rgba(108,173,239,0.12)]">
                       <span
                         className="h-2 w-2 rounded-full bg-ice-400 animate-pulse"
                         aria-hidden
@@ -600,7 +629,7 @@ export default function Home() {
                   {SKILLS_FLAT.map((s) => (
                     <div
                       key={s.slug}
-                      className="flex items-start gap-3 rounded-xl bg-ink-1/70 backdrop-blur-sm border border-ink-3 p-4"
+                      className="flex items-start gap-3 rounded-xl bg-ink-1/90 border border-ink-3 p-4"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -661,7 +690,7 @@ export default function Home() {
                   key={`${exp.company}-${idx}`}
                   delay={idx * 120}
                   as="article"
-                  className="relative rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
+                  className="relative rounded-2xl bg-ink-1/90 border border-ink-3 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
                 >
                   <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
                     <div>
@@ -739,7 +768,7 @@ export default function Home() {
                   <Reveal
                     key={m.label}
                     delay={i * 70}
-                    className="rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-5 sm:p-6 pointer-events-auto"
+                    className="rounded-2xl bg-ink-1/90 border border-ink-3 p-5 sm:p-6 pointer-events-auto"
                   >
                     <p className="font-mono text-4xl sm:text-5xl font-semibold text-ice-50 tracking-tight">
                       {m.value}
@@ -911,7 +940,7 @@ export default function Home() {
                     key={p.num}
                     delay={i * 90}
                     as="article"
-                    className="flex flex-col rounded-2xl overflow-hidden bg-ink-1/80 backdrop-blur-md border border-ink-3 pointer-events-auto"
+                    className="flex flex-col rounded-2xl overflow-hidden bg-ink-1/90 border border-ink-3 pointer-events-auto"
                   >
                     <button
                       type="button"

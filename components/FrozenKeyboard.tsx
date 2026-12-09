@@ -4,6 +4,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import {
   Environment,
   Lightformer,
+  PerformanceMonitor,
   Text,
   Text3D,
 } from "@react-three/drei";
@@ -852,8 +853,34 @@ export default function FrozenKeyboard({
 }: {
   mobile?: boolean;
 }) {
+  // Render resolution: start modest and drop to 1x if the device can't keep
+  // a steady frame rate (PerformanceMonitor below). Full-screen canvases at
+  // 2x are the single biggest GPU cost on laptops and phones.
+  // Never above the screen's own pixel ratio (1.25 on many Windows laptops).
+  const maxDpr = Math.min(
+    typeof window === "undefined" ? 1 : window.devicePixelRatio || 1,
+    mobile ? 1.25 : 1.5
+  );
+  const [dpr, setDpr] = useState(maxDpr);
+
+  // Stop rendering entirely while the canvas is off-screen (on phones it
+  // scrolls away with the hero) or the tab is hidden.
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
+      rootMargin: "100px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
+    <div ref={wrapRef} style={{ width: "100%", height: "100%" }}>
     <Canvas
+      frameloop={visible ? "always" : "never"}
       // Portrait gets a pulled-back, centered, less top-down camera so the
       // keyboard reads as a front-facing hero centerpiece instead of the
       // off-axis desktop composition.
@@ -862,7 +889,7 @@ export default function FrozenKeyboard({
           ? { position: [0, 2.0, 9.0], fov: 26 }
           : { position: [1.5, 3.6, 11], fov: 22 }
       }
-      dpr={mobile ? [1, 1.5] : [1, 2]}
+      dpr={dpr}
       gl={{
         antialias: true,
         alpha: true,
@@ -917,8 +944,15 @@ export default function FrozenKeyboard({
         groundColor="#0a1428"
       />
 
+      <PerformanceMonitor
+        flipflops={3}
+        onDecline={() => setDpr(1)}
+        onIncline={() => setDpr(maxDpr)}
+        onFallback={() => setDpr(1)}
+      />
       <Keyboard mobile={mobile} />
 
     </Canvas>
+    </div>
   );
 }
