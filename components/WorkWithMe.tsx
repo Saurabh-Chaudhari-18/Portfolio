@@ -7,6 +7,7 @@ import SmoothScroll from "@/components/smooth-scroll";
 import Reveal from "@/components/Reveal";
 import CopyEmail from "@/components/CopyEmail";
 import SeasonPicker from "@/components/SeasonPicker";
+import EnquiryForm from "@/components/EnquiryForm";
 
 // Freelance / client-facing page. Same look as the recruiter page (themes,
 // background, fonts, 3D keyboard), but written for business owners: what I
@@ -191,7 +192,7 @@ export default function WorkWithMe() {
                   with the same engineering I use on enterprise Java systems.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3 fade-in-up" style={{ ["--d" as string]: "400ms" }}>
-                  <a href={QUOTE_MAILTO} data-track="quote:hero" data-cursor="hover" data-magnetic className="frost-btn frost-btn--primary">
+                  <a href="#contact" data-track="quote:hero" data-cursor="hover" data-magnetic className="frost-btn frost-btn--primary">
                     Get a free quote
                   </a>
                   <a href="#work" data-cursor="hover" data-magnetic className="frost-btn">
@@ -347,13 +348,16 @@ export default function WorkWithMe() {
               </Reveal>
               <Reveal delay={160}>
                 <p className="mt-5 text-ice-200 leading-relaxed">
-                  Send a few lines about what you need. The email opens with the right questions already filled in,
-                  and I’ll come back with next steps and a free quote.
+                  A few lines are enough. I’ll reply by email with next steps and a free quote.
                 </p>
               </Reveal>
               <Reveal delay={240}>
-                <div className="mt-8 flex flex-wrap justify-center gap-3">
-                  <a href={QUOTE_MAILTO} data-track="quote:contact" data-cursor="hover" data-magnetic className="frost-btn frost-btn--primary">
+                <div className="mt-8">
+                  <EnquiryForm fallbackMailto={QUOTE_MAILTO} />
+                </div>
+                <p className="mt-8 text-sm text-ice-400">Prefer email or a call?</p>
+                <div className="mt-3 flex flex-wrap justify-center gap-3">
+                  <a href={QUOTE_MAILTO} data-track="quote:contact" data-cursor="hover" className="frost-btn">
                     Email me your project
                   </a>
                   <a href={`tel:${PHONE.tel}`} data-track="phone" data-cursor="hover" className="frost-btn">

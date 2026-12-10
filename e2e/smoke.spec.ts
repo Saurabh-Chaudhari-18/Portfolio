@@ -71,8 +71,12 @@ test("freelance page renders with services, work and a quote link", async ({ pag
   for (const name of ["ServiceHub", "OmniPost", "Véloura", "Velvet Roast", "StayNest"]) {
     await expect(page.getByRole("heading", { name, exact: true })).toHaveCount(1);
   }
-  const quote = page.getByRole("link", { name: "Get a free quote" });
-  await expect(quote).toHaveAttribute("href", /^mailto:saurabh@saurabhbuilds\.co\.in\?subject=/);
+  await expect(page.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "#contact");
+  await expect(page.getByRole("button", { name: "Send enquiry" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Email me your project" })).toHaveAttribute(
+    "href",
+    /^mailto:saurabh@saurabhbuilds\.co\.in\?subject=/
+  );
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   await page.waitForTimeout(1500);
@@ -87,4 +91,57 @@ test("the two pages link to each other, sitemap lists both", async ({ page, requ
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/work-with-me");
   expect((await request.get("/work-with-me/opengraph-image.png")).status()).toBe(200);
+});
+
+test.describe("enquiry form", () => {
+  async function fillForm(page: import("@playwright/test").Page) {
+    await page.goto("/work-with-me#contact");
+    await page.getByLabel("Your name *").fill("Test Client");
+    await page.getByLabel("Email *").fill("client@example.com");
+    await page.getByLabel("Project type *").selectOption("Business website");
+    await page.getByLabel("What do you want to build? *").fill("A five-page website for my bakery with an order form.");
+  }
+
+  test("successful submit shows a thank-you message", async ({ page }) => {
+    let sent: Record<string, unknown> | null = null;
+    await page.route("**/api/enquiry", async (route) => {
+      sent = route.request().postDataJSON();
+      await route.fulfill({ json: { ok: true } });
+    });
+    await fillForm(page);
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "your enquiry is on its way" })).toBeVisible();
+    expect(sent).toMatchObject({ name: "Test Client", email: "client@example.com", projectType: "Business website", website: "" });
+  });
+
+  test("unconfigured server falls back to the email link", async ({ page }) => {
+    await fillForm(page);
+    await page.waitForTimeout(3200); // past the anti-bot minimum fill time
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    const alert = page.getByRole("alert").filter({ hasText: "isn't connected yet" });
+    await expect(alert).toContainText("isn't connected yet");
+    await expect(alert.getByRole("link", { name: /Email me directly/ })).toHaveAttribute("href", /^mailto:/);
+  });
+});
+
+test("enquiry API validates input and filters bots", async ({ request }, info) => {
+  test.skip(info.project.name !== "desktop", "API checks run once");
+  const base = {
+    name: "A", email: "a@example.com", phone: "", projectType: "SaaS / MVP",
+    budget: "", message: "We need an MVP for our startup.", website: "",
+  };
+  const old = Date.now() - 10_000;
+
+  // Honeypot filled or submitted too fast: silently accepted, nothing sent.
+  expect(await (await request.post("/api/enquiry", { data: { ...base, website: "spam", startedAt: old } })).json()).toEqual({ ok: true });
+  expect(await (await request.post("/api/enquiry", { data: { ...base, startedAt: Date.now() } })).json()).toEqual({ ok: true });
+
+  // Invalid email is rejected.
+  const bad = await request.post("/api/enquiry", { data: { ...base, email: "nope", startedAt: old } });
+  expect(bad.status()).toBe(400);
+
+  // Valid, but no Resend key in this environment.
+  const unconfigured = await request.post("/api/enquiry", { data: { ...base, startedAt: old } });
+  expect(unconfigured.status()).toBe(503);
+  expect((await unconfigured.json()).code).toBe("not_configured");
 });
