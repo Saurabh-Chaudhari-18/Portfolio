@@ -84,7 +84,7 @@ export const DICT = {
     kicker: { en: "// contact" },
     title: { en: "Let’s build something." },
     body: {
-      en: "Open to backend and full-stack roles, in Pune or remote. The keyboard is ready for the first message.",
+      en: "Open to backend and full-stack roles. The keyboard is ready for the first message.",
     },
     copyEmail: { en: "Copy email" },
     openMail: { en: "Open mail" },
@@ -96,11 +96,15 @@ export const DICT = {
   },
   keyboard: {
     taglines: {
-      openjdk: { en: "Home turf. Java 21 for PulseOps, Java EE in the enterprise." },
+      openjdk: {
+        en: "Home turf. Java 21 for PulseOps, Java EE in the enterprise.",
+      },
       springboot: { en: "My default for anything that serves an API." },
       springsecurity: { en: "JWT, RBAC and filters that say no by default." },
       hibernate: { en: "ORM that stays fast once you read the SQL it writes." },
-      apachekafka: { en: "So a spike in one module doesn’t take down the rest." },
+      apachekafka: {
+        en: "So a spike in one module doesn’t take down the rest.",
+      },
       postgresql: { en: "Row-level security on 33 tables. Fail closed." },
       redis: { en: "Celery’s broker and the scheduler’s heartbeat." },
       python: { en: "Second language, first choice for ML and tooling." },
