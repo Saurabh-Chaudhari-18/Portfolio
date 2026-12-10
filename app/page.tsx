@@ -1074,7 +1074,18 @@ export default function Home() {
               </Reveal>
             </div>
             <Reveal delay={320}>
-              <p className="mt-14 text-[11px] uppercase tracking-[0.25em] text-ice-400">
+              <p className="mt-10 text-sm text-ice-300 pointer-events-auto">
+                Need something built for your business?{" "}
+                <a
+                  href="/work-with-me"
+                  data-track="nav:freelance"
+                  data-cursor="hover"
+                  className="underline underline-offset-4 decoration-ice-600 hover:text-ice-100"
+                >
+                  Work with me as a freelancer →
+                </a>
+              </p>
+              <p className="mt-8 text-[11px] uppercase tracking-[0.25em] text-ice-400">
                 {t("contact.footer")}
               </p>
             </Reveal>
