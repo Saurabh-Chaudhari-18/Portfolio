@@ -61,6 +61,16 @@ test("structured data describes the person", async ({ page }) => {
   expect(data.sameAs).toContain("https://github.com/Saurabh-Chaudhari-18");
 });
 
+test("freelance page describes the business as Saurabh Builds", async ({ page }) => {
+  await page.goto("/work-with-me");
+  await expect(page).toHaveTitle(/Saurabh Builds/);
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const data = blocks.map((b) => JSON.parse(b)).find((d) => d["@type"] === "ProfessionalService") ?? {};
+  expect(data.name).toBe("Saurabh Builds");
+  expect(data.telephone).toBe("+91-79726-37505");
+  expect(data.founder.name).toBe("Saurabh Chaudhari");
+});
+
 test("freelance page renders with services, work and a quote link", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));

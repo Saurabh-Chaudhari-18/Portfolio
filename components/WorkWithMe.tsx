@@ -164,7 +164,7 @@ export default function WorkWithMe() {
               SC
             </span>
             <span className="text-sm font-semibold tracking-tight text-ice-100 whitespace-nowrap">
-              Saurabh Chaudhari
+              Saurabh Builds
             </span>
             <span className="hidden md:inline-flex">
               <span className="status-pill">Available for freelance projects</span>
@@ -376,7 +376,7 @@ export default function WorkWithMe() {
                   </Link>
                 </p>
                 <p className="mt-6 text-[11px] uppercase tracking-[0.25em] text-ice-400">
-                  © 2026 Saurabh Chaudhari · Pune, India
+                  © 2026 Saurabh Builds · Saurabh Chaudhari · Pune, India
                 </p>
               </Reveal>
             </div>

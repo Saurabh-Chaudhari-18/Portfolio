@@ -92,7 +92,7 @@ export const DICT = {
     linkedin: { en: "LinkedIn" },
     emailToast: { en: "Email copied" },
     call: { en: "Call" },
-    footer: { en: "© 2026 Saurabh Chaudhari. All rights reserved." },
+    footer: { en: "© 2026 Saurabh Chaudhari · Saurabh Builds. All rights reserved." },
   },
   keyboard: {
     taglines: {
