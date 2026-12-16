@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import CopyEmail from "@/components/CopyEmail";
 import SeasonPicker from "@/components/SeasonPicker";
 import EnquiryForm from "@/components/EnquiryForm";
+import { siWhatsapp } from "simple-icons";
 
 // Freelance / client-facing page. Same look as the recruiter page (themes,
 // background, fonts, 3D keyboard), but written for business owners: what I
@@ -39,6 +40,27 @@ const QUOTE_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
   ].join("\n")
 )}`;
 
+const WHATSAPP = `https://wa.me/${PHONE.tel.replace("+", "")}?text=${encodeURIComponent(
+  "Hi Saurabh, I found you on saurabhbuilds.co.in and I'd like a quote for: "
+)}`;
+
+// ── Slots that stay hidden until you fill them in ──────────────────────────
+// Booking link (Cal.com / Calendly). When set, "Book a 20-min call" buttons appear.
+const BOOKING_URL = "";
+// Your photo, e.g. "/me.jpg" placed in /public. When empty the SC monogram shows.
+const PHOTO = "/me.webp";
+// Real client quotes only, with their permission. The section is hidden while empty.
+type Testimonial = { quote: string; name: string; role: string };
+const TESTIMONIALS: Testimonial[] = [];
+
+function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
+      <path d={siWhatsapp.path} />
+    </svg>
+  );
+}
+
 function useIdleMount(): boolean {
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -65,7 +87,7 @@ const SERVICES = [
   {
     title: "Custom business software",
     body: "Billing with GST invoices, inventory, job tracking and dashboards, built around how your business actually works.",
-    proof: "ServiceHub, live with a paying client",
+    proof: "ServiceHub, in daily use at three businesses",
   },
   {
     title: "SaaS products & MVPs",
@@ -87,6 +109,7 @@ type Work = {
   result: string;
   image?: string;
   live?: string;
+  gallery?: { src: string; caption: string }[];
 };
 
 const WORK: Work[] = [
@@ -97,8 +120,14 @@ const WORK: Work[] = [
       "Service centers juggle job cards, GST invoices and stock across several branches, and every invoice has to be tax-compliant.",
     built:
       "One system for intake, diagnostics, invoicing and delivery: GST-ready invoices (CGST/SGST/IGST), GSTR-1 and 3B reports, PDF invoices and Excel exports, branch-wise stock with transfers, and staff roles with the right access.",
-    result: "Delivered to a paying client and live today.",
+    result: "Delivered and in daily use at three businesses.",
     live: "https://service-center-management.vercel.app",
+    gallery: [
+      { src: "/projects/servicehub/dashboard.webp", caption: "Dashboard: today's jobs, quick actions, revenue and pending payments" },
+      { src: "/projects/servicehub/job-card.webp", caption: "Job card: customer, device, diagnosis, parts and status" },
+      { src: "/projects/servicehub/gst-invoice.webp", caption: "GST invoice with HSN/SAC codes, tax and payment summary" },
+      { src: "/projects/servicehub/inventory.webp", caption: "Inventory: parts catalogue, stock levels, cost and selling price" },
+    ],
   },
   {
     name: "OmniPost",
@@ -145,6 +174,52 @@ const STEPS = [
   { n: "04", title: "Launch & support", body: "I deploy it, hand over the code and access, and stay available for fixes and next steps." },
 ];
 
+const REMOTE = [
+  {
+    title: "Time zones",
+    body: "I'm in India (IST, UTC+5:30). My mornings overlap with the UK and Europe, and I can take calls in my evening for clients in the US.",
+  },
+  {
+    title: "Ways to work",
+    body: "A fixed price for a defined project, an hourly rate for ongoing work, or a monthly retainer for maintenance and updates.",
+  },
+  {
+    title: "Payments",
+    body: "Milestone-based invoices. International clients can pay by bank transfer or PayPal.",
+  },
+  {
+    title: "Communication",
+    body: "Email, Slack or WhatsApp, a working demo at every milestone, and an NDA before you share details if you need one.",
+  },
+];
+
+const FAQ = [
+  {
+    q: "How much will my project cost?",
+    a: "It depends on scope, so every project gets a free call and then a fixed price in writing before any work starts. A business website costs much less than custom software, and you'll never get a surprise bill.",
+  },
+  {
+    q: "How long does it take?",
+    a: "A business website usually takes one to three weeks. Custom software or an MVP typically takes four to ten weeks, depending on features. The timeline is written into your quote.",
+  },
+  {
+    q: "Do I own the code and the website?",
+    a: "Yes. Once the final payment is made, the code, designs, domain and accounts are yours. I hand over the repository and every login.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "Fixes for problems in what I delivered are included for a period stated in your quote. After that you can choose monthly maintenance or pay only for the updates you need.",
+  },
+  {
+    q: "Do you work with clients outside India?",
+    a: "Yes. I work remotely with clients anywhere, with fixed-price or hourly options and international payments. See \"Working with you, wherever you are\" above.",
+  },
+  {
+    q: "Can you work on an existing project or with my team?",
+    a: "Yes. I can take over an existing codebase, fix speed or security problems, or work alongside your developers on backend and full-stack tasks.",
+  },
+];
+
 const WHY = [
   { title: "Enterprise-grade engineering", body: "Two years building Spring Boot systems for enterprise teams, now applied to your project." },
   { title: "Security from day one", body: "Role-based access, encrypted secrets and isolated customer data, not bolted on later." },
@@ -188,8 +263,9 @@ export default function WorkWithMe() {
                   Websites, web apps &amp; <span className="text-ice-400">business software</span>, built end to end.
                 </h1>
                 <p className="mt-6 text-base sm:text-lg text-ice-200 max-w-xl leading-relaxed fade-in-up" style={{ ["--d" as string]: "260ms" }}>
-                  I’m Saurabh, a full-stack developer in Pune. I take projects from the first call to launch,
-                  with the same engineering I use on enterprise Java systems.
+                  I’m Saurabh, a full-stack developer in Pune, India, working with businesses and startups
+                  worldwide. I take projects from the first call to launch, with the same engineering I use on
+                  enterprise Java systems.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3 fade-in-up" style={{ ["--d" as string]: "400ms" }}>
                   <a href="#contact" data-track="quote:hero" data-cursor="hover" data-magnetic className="frost-btn frost-btn--primary">
@@ -198,6 +274,11 @@ export default function WorkWithMe() {
                   <a href="#work" data-cursor="hover" data-magnetic className="frost-btn">
                     See my work
                   </a>
+                  {BOOKING_URL && (
+                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" data-track="booking:hero" data-cursor="hover" className="frost-btn">
+                      Book a 20-min call
+                    </a>
+                  )}
                 </div>
                 <p className="mt-6 text-sm text-ice-400 fade-in-up" style={{ ["--d" as string]: "520ms" }}>
                   Free quote · fixed scope and price in writing · you own the result
@@ -290,9 +371,111 @@ export default function WorkWithMe() {
                         className="w-full aspect-[16/10] object-cover object-top rounded-xl border border-ink-3 self-center"
                       />
                     )}
+                    {w.gallery && (
+                      <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {w.gallery.map((g) => (
+                          <a
+                            key={g.src}
+                            href={g.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-track={`shot:${w.name}`}
+                            data-cursor="hover"
+                            className="group block"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={g.src}
+                              alt={`${w.name}: ${g.caption}`}
+                              loading="lazy"
+                              className="w-full aspect-[2/1] object-contain rounded-xl border border-ink-3 bg-[#eef0fb] transition-transform group-hover:-translate-y-0.5"
+                            />
+                            <span className="mt-2 block text-xs text-ice-400">{g.caption}</span>
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </Reveal>
                 ))}
               </div>
+            </div>
+          </section>
+
+          {/* Testimonials: hidden until TESTIMONIALS has real quotes */}
+          {TESTIMONIALS.length > 0 && (
+            <section id="testimonials" className="p-6 sm:p-10 md:p-14 py-20">
+              <div className="max-w-6xl mx-auto">
+                <Reveal>
+                  <p className="font-mono text-sm text-ice-400 mb-3">{"// clients"}</p>
+                </Reveal>
+                <Reveal delay={80}>
+                  <h2 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] text-ice-50 leading-[1]">What clients say</h2>
+                </Reveal>
+                <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {TESTIMONIALS.map((t, i) => (
+                    <Reveal key={t.name} delay={i * 80} as="figure" className="rounded-2xl bg-ink-1/90 border border-ink-3 p-6 sm:p-8">
+                      <blockquote className="text-lg text-ice-100 leading-relaxed">“{t.quote}”</blockquote>
+                      <figcaption className="mt-4 text-sm text-ice-400">
+                        <span className="font-semibold text-ice-200">{t.name}</span> · {t.role}
+                      </figcaption>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* About */}
+          <section id="about" className="p-6 sm:p-10 md:p-14 py-20">
+            <div className="max-w-6xl mx-auto">
+              <Reveal className="grid grid-cols-1 md:grid-cols-[220px_minmax(0,1fr)] gap-8 items-center rounded-2xl bg-ink-1/90 border border-ink-3 p-6 sm:p-10">
+                {PHOTO ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={PHOTO}
+                    alt="Saurabh Chaudhari"
+                    loading="lazy"
+                    className="w-40 h-40 md:w-52 md:h-52 rounded-2xl object-cover border border-ink-3"
+                  />
+                ) : (
+                  <div
+                    aria-hidden
+                    className="w-40 h-40 md:w-52 md:h-52 rounded-2xl grid place-items-center font-mono text-6xl font-bold text-[#0a0b1e] bg-gradient-to-br from-[#a6acf2] to-[#5d64cc]"
+                  >
+                    SC
+                  </div>
+                )}
+                <div>
+                  <p className="font-mono text-sm text-ice-400 mb-3">{"// about"}</p>
+                  <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-ice-50 leading-[1.05]">
+                    Hi, I’m Saurabh.
+                  </h2>
+                  <p className="mt-4 text-ice-200 leading-relaxed">
+                    I’m a full-stack engineer from Pune with two years of building Java and Spring Boot systems for
+                    enterprise teams. Alongside that, I take on a small number of client projects at a time, so each
+                    one gets my full attention, from the first call to launch and after.
+                  </p>
+                  <p className="mt-3 text-ice-200 leading-relaxed">
+                    I care about software that’s fast, secure and easy for your team to use, and I explain things in
+                    plain words, not jargon.
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <a
+                      href="https://www.linkedin.com/in/saurabh-chaudhari18"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track="about:linkedin"
+                      data-cursor="hover"
+                      className="frost-btn"
+                    >
+                      LinkedIn profile
+                    </a>
+                    <Link href="/" data-track="about:portfolio" data-cursor="hover" className="frost-btn">
+                      Engineering portfolio
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
             </div>
           </section>
 
@@ -311,6 +494,28 @@ export default function WorkWithMe() {
                     <p className="font-mono text-3xl text-ice-400">{s.n}</p>
                     <h3 className="mt-3 text-lg font-semibold text-ice-50">{s.title}</h3>
                     <p className="mt-2 text-sm text-ice-200 leading-relaxed">{s.body}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Working worldwide */}
+          <section id="worldwide" className="p-6 sm:p-10 md:p-14 py-20">
+            <div className="max-w-6xl mx-auto">
+              <Reveal>
+                <p className="font-mono text-sm text-ice-400 mb-3">{"// remote"}</p>
+              </Reveal>
+              <Reveal delay={80}>
+                <h2 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] text-ice-50 leading-[1]">
+                  Working with you, wherever you are
+                </h2>
+              </Reveal>
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {REMOTE.map((r, i) => (
+                  <Reveal key={r.title} delay={i * 80} className="rounded-2xl bg-ink-1/90 border border-ink-3 p-6">
+                    <h3 className="text-lg font-semibold text-ice-50">{r.title}</h3>
+                    <p className="mt-2 text-sm text-ice-200 leading-relaxed">{r.body}</p>
                   </Reveal>
                 ))}
               </div>
@@ -337,6 +542,31 @@ export default function WorkWithMe() {
             </div>
           </section>
 
+          {/* FAQ */}
+          <section id="faq" className="p-6 sm:p-10 md:p-14 py-20">
+            <div className="max-w-4xl mx-auto">
+              <Reveal>
+                <p className="font-mono text-sm text-ice-400 mb-3">{"// faq"}</p>
+              </Reveal>
+              <Reveal delay={80}>
+                <h2 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] text-ice-50 leading-[1]">Common questions</h2>
+              </Reveal>
+              <div className="mt-10 space-y-3">
+                {FAQ.map((f, i) => (
+                  <Reveal key={f.q} delay={i * 50}>
+                    <details className="faq group rounded-2xl bg-ink-1/90 border border-ink-3 px-6 py-5">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-ice-50" data-cursor="hover">
+                        {f.q}
+                        <span aria-hidden className="font-mono text-ice-400 transition-transform group-open:rotate-45">+</span>
+                      </summary>
+                      <p className="mt-3 text-ice-200 leading-relaxed">{f.a}</p>
+                    </details>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
           {/* Contact */}
           <section id="contact" className="p-6 sm:p-10 md:p-14 py-24">
             <div className="max-w-3xl mx-auto text-center">
@@ -355,8 +585,16 @@ export default function WorkWithMe() {
                 <div className="mt-8">
                   <EnquiryForm fallbackMailto={QUOTE_MAILTO} />
                 </div>
-                <p className="mt-8 text-sm text-ice-400">Prefer email or a call?</p>
+                <p className="mt-8 text-sm text-ice-400">Prefer WhatsApp, email or a call?</p>
                 <div className="mt-3 flex flex-wrap justify-center gap-3">
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" data-track="whatsapp:contact" data-cursor="hover" className="frost-btn">
+                    <WhatsAppIcon /> WhatsApp me
+                  </a>
+                  {BOOKING_URL && (
+                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" data-track="booking:contact" data-cursor="hover" className="frost-btn">
+                      Book a 20-min call
+                    </a>
+                  )}
                   <a href={QUOTE_MAILTO} data-track="quote:contact" data-cursor="hover" className="frost-btn">
                     Email me your project
                   </a>
@@ -382,6 +620,18 @@ export default function WorkWithMe() {
             </div>
           </section>
         </main>
+
+        <a
+          href={WHATSAPP}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with Saurabh on WhatsApp"
+          data-track="whatsapp:float"
+          data-cursor="hover"
+          className="fixed bottom-5 right-5 z-50 grid place-items-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.6)] transition-transform hover:-translate-y-0.5"
+        >
+          <WhatsAppIcon className="w-7 h-7" />
+        </a>
       </div>
     </SmoothScroll>
   );

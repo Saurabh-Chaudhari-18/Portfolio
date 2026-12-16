@@ -100,7 +100,7 @@ export default function EnquiryForm({ fallbackMailto }: { fallbackMailto: string
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="enq-budget" className={labelClass}>Budget range</label>
-        <input id="enq-budget" name="budget" maxLength={100} placeholder="Optional, e.g. ₹50k–₹1L or “not sure yet”" className={inputClass} />
+        <input id="enq-budget" name="budget" maxLength={100} placeholder="Optional, e.g. ₹50k–₹1L, $1k–$3k or “not sure”" className={inputClass} />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="enq-message" className={labelClass}>What do you want to build? *</label>

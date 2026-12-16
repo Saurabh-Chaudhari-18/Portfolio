@@ -71,6 +71,23 @@ test("freelance page describes the business as Saurabh Builds", async ({ page })
   expect(data.founder.name).toBe("Saurabh Chaudhari");
 });
 
+test("freelance page has WhatsApp, about, worldwide and FAQ sections", async ({ page }) => {
+  await page.goto("/work-with-me");
+  await expect(page.getByRole("link", { name: "Chat with Saurabh on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/917972637505/);
+  await expect(page.getByRole("link", { name: "WhatsApp me" })).toHaveAttribute("href", /^https:\/\/wa\.me\/917972637505/);
+  await expect(page.getByRole("heading", { name: "Hi, I’m Saurabh." })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Working with you, wherever you are" })).toHaveCount(1);
+  const faq = page.locator("details.faq").first();
+  await faq.locator("summary").scrollIntoViewIfNeeded();
+  await faq.locator("summary").click();
+  await expect(faq.locator("p")).toBeVisible();
+  await expect(page.getByRole("img", { name: "Saurabh Chaudhari" })).toHaveCount(1);
+  await expect(page.locator('img[src^="/projects/servicehub/"]')).toHaveCount(4);
+  // Placeholder slots stay hidden until real content is added.
+  await expect(page.locator("#testimonials")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Book a 20-min call" })).toHaveCount(0);
+});
+
 test("freelance page renders with services, work and a quote link", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));

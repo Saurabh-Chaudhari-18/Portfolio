@@ -276,7 +276,7 @@ const projects: Project[] = [
       "SplitText",
     ],
     desc: {
-      en: "Awwwards-style kinetic scroll experience for an artisanal cold-brew café, blending SplitText character choreography, pinned horizontal menu rails and ambient video reveals.",
+      en: "Kinetic scroll experience for an artisanal cold-brew café, blending SplitText character choreography, pinned horizontal menu rails and ambient video reveals.",
     },
     details: {
       en: "Built on React 19, Tailwind CSS v4 and GSAP 3 (ScrollSmoother, ScrollTrigger and SplitText). Features a warm cream, roasted espresso and caramel editorial palette, full-bleed hero video transitions, a horizontal pinned signature-pour slider, craft specification counters and hover-activated story reels.",

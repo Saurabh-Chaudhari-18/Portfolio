@@ -779,3 +779,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .kb-fade-in { animation: none; }
 }
+
+/* FAQ: hide the default disclosure triangle (Safari) */
+.faq summary::-webkit-details-marker { display: none; }
