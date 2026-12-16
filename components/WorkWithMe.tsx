@@ -82,7 +82,7 @@ const SERVICES = [
   {
     title: "Business websites",
     body: "Fast, modern websites and landing pages that look premium on every phone and are easy for customers to act on.",
-    proof: "Véloura · StayNest",
+    proof: "Kettle & Crumb · Véloura · StayNest",
   },
   {
     title: "Custom business software",
@@ -146,6 +146,17 @@ const WORK: Work[] = [
     result: "Live demo.",
     image: "/projects/veloura/shot-1.webp",
     live: "https://veloura-commerce.vercel.app/",
+  },
+  {
+    name: "Kettle & Crumb",
+    kind: "Website · café (demo)",
+    problem:
+      "Cafés pay delivery-app commission even on regulars, take bookings by phone, and their menu is hard to find online.",
+    built:
+      "A café site with a searchable menu and veg marks, QR codes on each table that open the menu with the table number filled in, a WhatsApp order cart, and table booking sent to WhatsApp, plus printable QR cards for staff.",
+    result: "Live demo. Scan, order and book exactly as a guest would.",
+    image: "/projects/kettle-and-crumb/shot-1.webp",
+    live: "https://kettle-and-crumb-cafe.vercel.app/",
   },
   {
     name: "StayNest",

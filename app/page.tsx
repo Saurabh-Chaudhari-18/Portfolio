@@ -294,6 +294,35 @@ const projects: Project[] = [
     align: "left",
     section: "design",
   },
+  {
+    num: "06",
+    name: { en: "Kettle & Crumb — Café Website with QR Table Ordering" },
+    stack: [
+      "Next.js 15",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+    ],
+    desc: {
+      en: "Demo café site built to pitch café owners: menu with veg marks and search, QR table ordering, a WhatsApp order cart and table booking.",
+    },
+    details: {
+      en: "A café website designed and developed to pitch café owners. Guests scan the QR code on their table and the menu opens with the table number filled in; they add items, leave a note for the kitchen and send the order to the café's WhatsApp, with no app, login or delivery-app commission. Includes table booking sent to WhatsApp, printable QR cards for staff, veg/egg/non-veg marks, search and a veg-only filter. Name, phone, hours and address all come from one config file, so it can be set up for a real café in minutes.",
+    },
+    media: [
+      "/projects/kettle-and-crumb/shot-1.webp",
+      "/projects/kettle-and-crumb/shot-2.webp",
+      "/projects/kettle-and-crumb/shot-3.webp",
+      "/projects/kettle-and-crumb/shot-4.webp",
+    ],
+    url: "https://kettle-and-crumb-cafe.vercel.app/",
+    github: "https://github.com/Saurabh-Chaudhari-18/kettle-and-crumb-cafe",
+    highlights: ["nextdotjs", "react", "typescript"],
+    badge: { en: "Web design · café" },
+    align: "right",
+    section: "design",
+  },
 ];
 
 const featured = projects.filter((p) => p.section !== "design");
@@ -904,7 +933,7 @@ export default function Home() {
               <Reveal delay={140}>
                 <p className="mt-3 text-ice-300 max-w-2xl">{t("design.subtitle")}</p>
               </Reveal>
-              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
                 {designWork.map((p, i) => (
                   <Reveal
                     key={p.num}
