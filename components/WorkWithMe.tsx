@@ -82,7 +82,7 @@ const SERVICES = [
   {
     title: "Business websites",
     body: "Fast, modern websites and landing pages that look premium on every phone and are easy for customers to act on.",
-    proof: "Véloura · Velvet Roast · StayNest",
+    proof: "Véloura · StayNest",
   },
   {
     title: "Custom business software",
@@ -146,15 +146,6 @@ const WORK: Work[] = [
     result: "Live demo.",
     image: "/projects/veloura/shot-1.webp",
     live: "https://veloura-commerce.vercel.app/",
-  },
-  {
-    name: "Velvet Roast",
-    kind: "Website · café brand",
-    problem: "A café brand wants a site that feels as crafted as its coffee.",
-    built: "A scroll-driven story with video reveals, a pinned menu showcase and animated details.",
-    result: "Live demo.",
-    image: "/projects/velvet-roast/shot-1.webp",
-    live: "https://velvet-roast-cafe.vercel.app/",
   },
   {
     name: "StayNest",

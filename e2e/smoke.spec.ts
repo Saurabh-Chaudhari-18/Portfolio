@@ -95,7 +95,7 @@ test("freelance page renders with services, work and a quote link", async ({ pag
   await expect(page).toHaveTitle(/Freelance/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("business software");
   await expect(page.getByRole("heading", { name: "What I can build for you" })).toBeVisible();
-  for (const name of ["ServiceHub", "OmniPost", "Véloura", "Velvet Roast", "StayNest"]) {
+  for (const name of ["ServiceHub", "OmniPost", "Véloura", "StayNest"]) {
     await expect(page.getByRole("heading", { name, exact: true })).toHaveCount(1);
   }
   await expect(page.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "#contact");

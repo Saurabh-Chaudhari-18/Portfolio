@@ -77,7 +77,7 @@ export const DICT = {
     kicker: { en: "// frontend & design" },
     title: { en: "Frontend & design work" },
     subtitle: {
-      en: "Interfaces I designed and built end to end: e-commerce, a scroll-driven café site and a hotel booking flow.",
+      en: "Interfaces I designed and built end to end: an e-commerce storefront and a hotel booking flow.",
     },
   },
   contact: {

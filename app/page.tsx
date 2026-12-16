@@ -266,36 +266,6 @@ const projects: Project[] = [
   },
   {
     num: "05",
-    name: { en: "Velvet Roast — Kinetic Café & Cold-Brew Bar" },
-    stack: [
-      "React 19",
-      "Vite",
-      "Tailwind CSS v4",
-      "GSAP",
-      "ScrollTrigger",
-      "SplitText",
-    ],
-    desc: {
-      en: "Kinetic scroll experience for an artisanal cold-brew café, blending SplitText character choreography, pinned horizontal menu rails and ambient video reveals.",
-    },
-    details: {
-      en: "Built on React 19, Tailwind CSS v4 and GSAP 3 (ScrollSmoother, ScrollTrigger and SplitText). Features a warm cream, roasted espresso and caramel editorial palette, full-bleed hero video transitions, a horizontal pinned signature-pour slider, craft specification counters and hover-activated story reels.",
-    },
-    media: [
-      "/projects/velvet-roast/shot-1.webp",
-      "/projects/velvet-roast/shot-2.webp",
-      "/projects/velvet-roast/preview.svg",
-      "/projects/velvet-roast/highlights.svg",
-    ],
-    url: "https://velvet-roast-cafe.vercel.app/",
-    github: "https://github.com/Saurabh-Chaudhari-18/velvet-roast-cafe",
-    highlights: ["react"],
-    badge: { en: "Web design · café" },
-    align: "right",
-    section: "design",
-  },
-  {
-    num: "06",
     name: { en: "StayNest — Boutique Hotel & Stay Booking UI" },
     stack: [
       "React 19",
@@ -934,7 +904,7 @@ export default function Home() {
               <Reveal delay={140}>
                 <p className="mt-3 text-ice-300 max-w-2xl">{t("design.subtitle")}</p>
               </Reveal>
-              <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {designWork.map((p, i) => (
                   <Reveal
                     key={p.num}
