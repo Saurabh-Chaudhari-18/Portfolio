@@ -178,7 +178,7 @@ const projects: Project[] = [
   },
   {
     num: "03",
-    name: { en: "Service Center SaaS — Repairs & GST Billing" },
+    name: { en: "ServiceHub — Repairs & GST Billing" },
     stack: [
       "Django REST",
       "PostgreSQL",
@@ -189,10 +189,10 @@ const projects: Project[] = [
       "TanStack Query",
     ],
     desc: {
-      en: "Production multi-tenant SaaS for computer and laptop service centers, delivered for a paying client: job intake, diagnostics, GST invoicing and delivery across 20+ pages.",
+      en: "Subscription SaaS for computer and laptop service centers that I built and run, in daily use at three businesses: job intake, diagnostics, GST invoicing and delivery across 20+ pages.",
     },
     details: {
-      en: 'Production multi-tenant SaaS for computer and laptop service centers, delivered for a paying client: job intake, diagnostics, GST invoicing and delivery across 20+ pages.',
+      en: 'Subscription SaaS for computer and laptop service centers that I built and run, in daily use at three businesses: job intake, diagnostics, GST invoicing and delivery across 20+ pages.',
     },
     github: "https://github.com/Saurabh-Chaudhari-18/Service_center_management",
     caseStudy: [
@@ -218,7 +218,7 @@ const projects: Project[] = [
       {
         label: "Result",
         items: [
-          'Live with a paying client.',
+          'Live on a subscription and in daily use at three businesses. I run hosting, updates and support; customers just log in.',
           'About 275 backend tests (including tenant-isolation, concurrency and RBAC checks) and 41 Vitest test files, run in CI on every push.',
         ],
       },
@@ -229,7 +229,7 @@ const projects: Project[] = [
     ],
     url: "https://service-center-management.vercel.app/login",
     highlights: ["django", "postgresql", "nextdotjs", "react", "typescript"],
-    badge: { en: "Delivered · paying client" },
+    badge: { en: "Live · 3 businesses subscribed" },
     align: "left",
     section: "project3",
   },
@@ -499,6 +499,12 @@ export default function Home() {
                 {t("hero.roleLine")}
                 <br />
                 {t("hero.tagline")}
+              </p>
+              <p
+                className="mt-4 font-mono text-xs sm:text-sm text-ice-300 fade-in-up"
+                style={{ ["--d" as string]: "620ms" }}
+              >
+                {t("hero.meta")}
               </p>
 
               {/* CTAs */}

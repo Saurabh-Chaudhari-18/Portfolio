@@ -46,3 +46,5 @@ Docker: `docker build -t portfolio . && docker run -p 3000:3000 portfolio`
 | Page title and social preview text | `app/layout.tsx` |
 | CV download | `public/cv.pdf` |
 | Project pop-up images | `public/projects/<project>/` |
+| Freelance page copy (services, work, FAQ) | `components/WorkWithMe.tsx` |
+| Industry pages (`/service-center-software`, `/cafe-website`) | `lib/niches.ts` |

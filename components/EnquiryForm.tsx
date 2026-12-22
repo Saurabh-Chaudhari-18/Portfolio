@@ -21,7 +21,14 @@ const labelClass = "block text-sm font-medium text-ice-200 mb-1.5";
 // Project enquiry form: posts to /api/enquiry, which emails it to me. No
 // account or login needed. If the endpoint isn't configured or fails, the
 // visitor is offered the pre-filled email link instead, so no lead is lost.
-export default function EnquiryForm({ fallbackMailto }: { fallbackMailto: string }) {
+export default function EnquiryForm({
+  fallbackMailto,
+  defaultProjectType = "",
+}: {
+  fallbackMailto: string;
+  /** Pre-selects a project type, e.g. on an industry page. Must match PROJECT_TYPES. */
+  defaultProjectType?: string;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const startedAt = useRef<number>(0);
@@ -91,7 +98,13 @@ export default function EnquiryForm({ fallbackMailto }: { fallbackMailto: string
       </div>
       <div>
         <label htmlFor="enq-type" className={labelClass}>Project type *</label>
-        <select id="enq-type" name="projectType" required defaultValue="" className={inputClass}>
+        <select
+          id="enq-type"
+          name="projectType"
+          required
+          defaultValue={PROJECT_TYPES.includes(defaultProjectType) ? defaultProjectType : ""}
+          className={inputClass}
+        >
           <option value="" disabled>Choose one</option>
           {PROJECT_TYPES.map((p) => (
             <option key={p} value={p}>{p}</option>

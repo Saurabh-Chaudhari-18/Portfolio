@@ -101,6 +101,24 @@ const SERVICES = [
   },
 ];
 
+// Pages written for one kind of business owner, linked from the services section.
+const INDUSTRIES = [
+  {
+    href: "/service-center-software",
+    kind: "For service centers",
+    title: "Job cards, GST billing and stock in one system",
+    body: "ServiceHub, my subscription software for repair and service centers. I host and maintain it; you just log in.",
+    cta: "See the service center page",
+  },
+  {
+    href: "/cafe-website",
+    kind: "For cafés and restaurants",
+    title: "A website that takes orders on WhatsApp",
+    body: "Your menu online, a QR code on every table, and orders and bookings sent to your WhatsApp.",
+    cta: "See the café page",
+  },
+];
+
 type Work = {
   name: string;
   kind: string;
@@ -115,12 +133,12 @@ type Work = {
 const WORK: Work[] = [
   {
     name: "ServiceHub",
-    kind: "Business software · computer & laptop service centers",
+    kind: "Subscription software · computer & laptop service centers",
     problem:
       "Service centers juggle job cards, GST invoices and stock across several branches, and every invoice has to be tax-compliant.",
     built:
       "One system for intake, diagnostics, invoicing and delivery: GST-ready invoices (CGST/SGST/IGST), GSTR-1 and 3B reports, PDF invoices and Excel exports, branch-wise stock with transfers, and staff roles with the right access.",
-    result: "Delivered and in daily use at three businesses.",
+    result: "In daily use at three businesses on a subscription. I host and maintain it; they just log in.",
     live: "https://service-center-management.vercel.app",
     gallery: [
       { src: "/projects/servicehub/dashboard.webp", caption: "Dashboard: today's jobs, quick actions, revenue and pending payments" },
@@ -311,6 +329,37 @@ export default function WorkWithMe() {
                     <h3 className="text-xl sm:text-2xl font-semibold text-ice-50">{s.title}</h3>
                     <p className="mt-3 text-ice-200 leading-relaxed">{s.body}</p>
                     <p className="mt-4 font-mono text-xs text-ice-400">proof: {s.proof}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Industry pages */}
+          <section id="industries" className="p-6 sm:p-10 md:p-14 py-20">
+            <div className="max-w-6xl mx-auto">
+              <Reveal>
+                <p className="font-mono text-sm text-ice-400 mb-3">{"// made for your business"}</p>
+              </Reveal>
+              <Reveal delay={80}>
+                <h2 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] text-ice-50 leading-[1]">Built for your kind of business</h2>
+              </Reveal>
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {INDUSTRIES.map((ind, i) => (
+                  <Reveal key={ind.href} delay={i * 80}>
+                    <Link
+                      href={ind.href}
+                      data-track={`industry:${ind.href.slice(1)}`}
+                      data-cursor="hover"
+                      className="group block h-full rounded-2xl bg-ink-1/90 border border-ink-3 p-6 sm:p-7 transition-colors hover:border-ice-500/60"
+                    >
+                      <p className="font-mono text-xs text-ice-400">{ind.kind}</p>
+                      <h3 className="mt-2 text-xl sm:text-2xl font-semibold text-ice-50">{ind.title}</h3>
+                      <p className="mt-3 text-ice-200 leading-relaxed">{ind.body}</p>
+                      <span className="mt-4 inline-block text-sm font-semibold text-ice-300 group-hover:text-ice-50 transition-colors">
+                        {ind.cta} →
+                      </span>
+                    </Link>
                   </Reveal>
                 ))}
               </div>

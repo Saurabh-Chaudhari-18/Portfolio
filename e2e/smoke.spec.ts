@@ -172,3 +172,38 @@ test("enquiry API validates input and filters bots", async ({ request }, info) =
   expect(unconfigured.status()).toBe(503);
   expect((await unconfigured.json()).code).toBe("not_configured");
 });
+
+for (const p of [
+  { path: "/service-center-software", h1: "service center", demo: "Open the live system", type: "Custom business software", shots: "/projects/servicehub/" },
+  { path: "/cafe-website", h1: "orders and bookings", demo: "Try the café demo", type: "Business website", shots: "/projects/kettle-and-crumb/" },
+]) {
+  test(`industry page ${p.path} renders with demo, WhatsApp and enquiry form`, async ({ page, request }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(p.path);
+    await expect(page).toHaveTitle(/Saurabh Builds/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(p.h1);
+    await expect(page.getByRole("link", { name: p.demo }).first()).toHaveAttribute("href", /^https:\/\//);
+    await expect(page.getByRole("link", { name: "Chat with Saurabh on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/917972637505/);
+    await expect(page.locator(`img[src^="${p.shots}"]`)).toHaveCount(5);
+    await expect(page.getByLabel("Project type *")).toHaveValue(p.type);
+
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = blocks.map((b) => JSON.parse(b)["@type"]);
+    expect(types).toEqual(expect.arrayContaining(["Service", "FAQPage"]));
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+    expect((await request.get(`${p.path}/opengraph-image.png`)).status()).toBe(200);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("freelance page links to the industry pages, sitemap lists them", async ({ page, request }) => {
+  await page.goto("/work-with-me");
+  await expect(page.locator('a[href="/service-center-software"]')).toHaveCount(1);
+  await expect(page.locator('a[href="/cafe-website"]')).toHaveCount(1);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/service-center-software");
+  expect(sitemap).toContain("/cafe-website");
+});

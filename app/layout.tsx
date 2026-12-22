@@ -37,13 +37,13 @@ export const metadata: Metadata = {
   },
   title: "Saurabh Chaudhari — Java Backend / Full Stack Engineer",
   description:
-    "Portfolio of Saurabh Chaudhari, Java backend and full-stack engineer in Pune: Spring Boot, Kafka and PostgreSQL, plus multi-tenant SaaS built end to end.",
+    "Portfolio of Saurabh Chaudhari, Java backend and full-stack engineer with 2 years of experience, based in Pune and open to roles anywhere in India: Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS.",
   authors: [{ name: "Saurabh Chaudhari" }],
   openGraph: {
     url: "https://saurabhbuilds.co.in",
     title: "Saurabh Chaudhari — Java Backend / Full Stack Engineer",
     description:
-      "Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS: PulseOps, OmniPost and a GST billing platform.",
+      "Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS: PulseOps, OmniPost and ServiceHub, a GST billing SaaS in daily use.",
     type: "website",
     locale: "en_IN",
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Saurabh Chaudhari — Java Backend / Full Stack Engineer",
     description:
-      "Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS: PulseOps, OmniPost and a GST billing platform.",
+      "Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS: PulseOps, OmniPost and ServiceHub, a GST billing SaaS in daily use.",
   },
 };
 

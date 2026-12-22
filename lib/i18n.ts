@@ -43,6 +43,7 @@ export const DICT = {
     tagline: {
       en: "Spring Boot, Kafka and PostgreSQL by day; multi-tenant SaaS built end to end after hours.",
     },
+    meta: { en: "2 years of experience · Pune · open to roles anywhere in India" },
     cv: { en: "Download CV" },
     hire: { en: "Contact me" },
     scroll: { en: "Scroll to explore" },
@@ -84,7 +85,7 @@ export const DICT = {
     kicker: { en: "// contact" },
     title: { en: "Let’s build something." },
     body: {
-      en: "Open to backend and full-stack roles. The keyboard is ready for the first message.",
+      en: "Open to backend and full-stack roles anywhere in India. The keyboard is ready for the first message.",
     },
     copyEmail: { en: "Copy email" },
     openMail: { en: "Open mail" },
