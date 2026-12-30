@@ -58,7 +58,7 @@ export const DICT = {
   proof: {
     kicker: { en: "// track record" },
     title: { en: "Track record" },
-    subtitle: { en: "Counted from my test suites and audits, not estimated." },
+    subtitle: { en: "Counted from live use, my test suites and audits, not estimated." },
   },
   experience: {
     kicker: { en: "// experience" },
@@ -68,6 +68,7 @@ export const DICT = {
   projects: {
     kicker: { en: "// project" },
     viewMore: { en: "View more" },
+    caseStudy: { en: "Read the case study" },
     openSite: { en: "Visit site" },
     viewCode: { en: "View code" },
     close: { en: "Close" },

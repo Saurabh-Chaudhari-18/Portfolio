@@ -5,30 +5,9 @@ import { useLenis } from "lenis/react";
 import { useLanguage } from "@/components/LanguageProvider";
 import Carousel from "@/components/Carousel";
 import type { Lang } from "@/lib/i18n";
+import type { ProjectDetail } from "@/lib/projects";
 
-type Localised = Record<Lang, string>;
-
-export type ProjectDetail = {
-  num: string;
-  name: Localised;
-  // Main technologies — shown both on the card and in the modal. We kept a
-  // single canonical list so chips don't balloon inside the dialog.
-  stack: string[];
-  desc: Localised; // short card copy
-  details: Localised; // longer modal copy
-  url?: string;
-  github?: string;
-  badge?: Localised;
-  // simple-icons slugs from the 3D keyboard to light up + animate when
-  // this project's section is active.
-  highlights?: string[];
-  // Optional structured case study (Problem / What I built / Hardest
-  // decision / Result), rendered as labelled bullet lists under the intro.
-  caseStudy?: { label: string; items: string[] }[];
-  // Optional screenshot/preview URLs for the carousel. When missing the
-  // modal falls back to stylised placeholder slides.
-  media?: string[];
-};
+export type { ProjectDetail };
 
 type Props = {
   project: ProjectDetail | null;
@@ -126,7 +105,7 @@ export default function ProjectModal({ project, onClose }: Props) {
             </button>
 
             <div className="project-modal__media">
-              <Carousel media={project.media} projectNum={project.num} />
+              <Carousel media={project.media} alts={project.mediaAlt} projectNum={project.num} />
             </div>
 
             <div className="project-modal__body">

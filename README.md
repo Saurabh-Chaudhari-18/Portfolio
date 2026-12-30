@@ -40,7 +40,8 @@ Docker: `docker build -t portfolio . && docker run -p 3000:3000 portfolio`
 
 | What | File |
 |------|------|
-| Projects, experience, email, profile links | `app/page.tsx` (`projects`, `experiences`, `EMAIL`, `LINKS`) |
+| Projects and case studies (`/projects/<slug>`) | `lib/projects.ts` |
+| Experience, track record, email, profile links | `app/page.tsx` (`experiences`, `PROOF`, `EMAIL`, `LINKS`) |
 | All UI copy and keyboard taglines | `lib/i18n.ts` |
 | The 15 logos on the 3D keyboard | `lib/skills.ts` |
 | Page title and social preview text | `app/layout.tsx` |
@@ -48,3 +49,5 @@ Docker: `docker build -t portfolio . && docker run -p 3000:3000 portfolio`
 | Project pop-up images | `public/projects/<project>/` |
 | Freelance page copy (services, work, FAQ) | `components/WorkWithMe.tsx` |
 | Industry pages (`/service-center-software`, `/cafe-website`) | `lib/niches.ts` |
+| Share images for the case-study pages | `public/og/case-<slug>.png` |
+| Client quotes on the freelance page (hidden until filled) | `TESTIMONIALS` in `components/WorkWithMe.tsx` |

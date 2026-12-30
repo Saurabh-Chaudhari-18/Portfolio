@@ -128,6 +128,10 @@ type Work = {
   image?: string;
   live?: string;
   gallery?: { src: string; caption: string }[];
+  // Longer write-up on its own page.
+  caseStudy?: string;
+  // A page written for this kind of business owner.
+  more?: { href: string; label: string };
 };
 
 const WORK: Work[] = [
@@ -140,6 +144,8 @@ const WORK: Work[] = [
       "One system for intake, diagnostics, invoicing and delivery: GST-ready invoices (CGST/SGST/IGST), GSTR-1 and 3B reports, PDF invoices and Excel exports, branch-wise stock with transfers, and staff roles with the right access.",
     result: "In daily use at three businesses on a subscription. I host and maintain it; they just log in.",
     live: "https://service-center-management.vercel.app",
+    caseStudy: "/projects/servicehub",
+    more: { href: "/service-center-software", label: "For service centers" },
     gallery: [
       { src: "/projects/servicehub/dashboard.webp", caption: "Dashboard: today's jobs, quick actions, revenue and pending payments" },
       { src: "/projects/servicehub/job-card.webp", caption: "Job card: customer, device, diagnosis, parts and status" },
@@ -155,15 +161,7 @@ const WORK: Work[] = [
     built:
       "An approval workflow with no-login client approval links, deadlines and reminders; scheduled publishing designed never to post twice; team roles and a staff admin console.",
     result: "In active development for a client (code private).",
-  },
-  {
-    name: "Véloura",
-    kind: "Website · e-commerce storefront",
-    problem: "An online store needs a fast, editorial shop that makes browsing and buying effortless.",
-    built: "Instant filtering with shareable links, rich product galleries and a slide-out cart.",
-    result: "Live demo.",
-    image: "/projects/veloura/shot-1.webp",
-    live: "https://veloura-commerce.vercel.app/",
+    caseStudy: "/projects/omnipost",
   },
   {
     name: "Kettle & Crumb",
@@ -175,13 +173,23 @@ const WORK: Work[] = [
     result: "Live demo. Scan, order and book exactly as a guest would.",
     image: "/projects/kettle-and-crumb/shot-1.webp",
     live: "https://kettle-and-crumb-cafe.vercel.app/",
+    more: { href: "/cafe-website", label: "For cafés and restaurants" },
+  },
+];
+
+// Design samples: shown as small cards under the main projects.
+const SAMPLES = [
+  {
+    name: "Véloura",
+    kind: "E-commerce storefront",
+    body: "Instant filtering with shareable links, rich product galleries and a slide-out cart.",
+    image: "/projects/veloura/shot-1.webp",
+    live: "https://veloura-commerce.vercel.app/",
   },
   {
     name: "StayNest",
-    kind: "Website · hotel & stays booking",
-    problem: "Travellers want to find and book a stay quickly, on any device.",
-    built: "Stay search and filters, photo carousels, a wishlist and a complete reservation flow.",
-    result: "Live demo.",
+    kind: "Hotel & stays booking",
+    body: "Stay search and filters, photo carousels, a wishlist and a complete reservation flow.",
     image: "/projects/staynest/shot-1.webp",
     live: "https://staynest-stays.vercel.app/",
   },
@@ -192,25 +200,6 @@ const STEPS = [
   { n: "02", title: "Fixed quote", body: "You get the scope, timeline and price in writing before any work starts." },
   { n: "03", title: "Build with demos", body: "You see working progress regularly and can change direction early, not at the end." },
   { n: "04", title: "Launch & support", body: "I deploy it, hand over the code and access, and stay available for fixes and next steps." },
-];
-
-const REMOTE = [
-  {
-    title: "Time zones",
-    body: "I'm in India (IST, UTC+5:30). My mornings overlap with the UK and Europe, and I can take calls in my evening for clients in the US.",
-  },
-  {
-    title: "Ways to work",
-    body: "A fixed price for a defined project, an hourly rate for ongoing work, or a monthly retainer for maintenance and updates.",
-  },
-  {
-    title: "Payments",
-    body: "Milestone-based invoices. International clients can pay by bank transfer or PayPal.",
-  },
-  {
-    title: "Communication",
-    body: "Email, Slack or WhatsApp, a working demo at every milestone, and an NDA before you share details if you need one.",
-  },
 ];
 
 const FAQ = [
@@ -232,7 +221,11 @@ const FAQ = [
   },
   {
     q: "Do you work with clients outside India?",
-    a: "Yes. I work remotely with clients anywhere, with fixed-price or hourly options and international payments. See \"Working with you, wherever you are\" above.",
+    a: "Yes. I'm in India (IST, UTC+5:30). My mornings overlap with the UK and Europe, and I can take calls in my evening for clients in the US. International clients can pay by bank transfer or PayPal.",
+  },
+  {
+    q: "How do we work together, and how do I pay?",
+    a: "You can choose a fixed price for a defined project, an hourly rate for ongoing work, or a monthly retainer for maintenance and updates. Invoices are milestone-based. We talk by email, Slack or WhatsApp, you see a working demo at every milestone, and I'll sign an NDA before you share details if you need one.",
   },
   {
     q: "Can you work on an existing project or with my team?",
@@ -253,7 +246,7 @@ export default function WorkWithMe() {
   return (
     <SmoothScroll>
       <div className="relative">
-        <header className="fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-5 flex items-center justify-between">
+        <header className="site-header fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-5 flex items-center justify-between">
           <Link href="/work-with-me" className="flex items-center gap-3" data-cursor="hover">
             <span className="monogram" aria-hidden>
               SC
@@ -267,6 +260,18 @@ export default function WorkWithMe() {
           </Link>
           <div className="flex items-center gap-2">
             <SeasonPicker />
+            {/* The wrapper carries the hide: .frost-btn sets its own display,
+                which would beat Tailwind's .hidden on the link itself. */}
+            <span className="hidden sm:inline-flex">
+              <a
+                href="#contact"
+                data-track="quote:header"
+                data-cursor="hover"
+                className="frost-btn frost-btn--primary !py-1.5 !px-3 !text-xs whitespace-nowrap"
+              >
+                Get a free quote
+              </a>
+            </span>
           </div>
         </header>
 
@@ -303,6 +308,23 @@ export default function WorkWithMe() {
                 <p className="mt-6 text-sm text-ice-400 fade-in-up" style={{ ["--d" as string]: "520ms" }}>
                   Free quote · fixed scope and price in writing · you own the result
                 </p>
+                {PHOTO && (
+                  <a
+                    href="#about"
+                    data-cursor="hover"
+                    className="mt-7 inline-flex items-center gap-3 rounded-full bg-ink-1/90 border border-ink-3 py-1.5 pl-1.5 pr-5 fade-in-up"
+                    style={{ ["--d" as string]: "620ms" }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={PHOTO} alt="" width={44} height={44} className="w-11 h-11 rounded-full object-cover" />
+                    <span className="text-left leading-tight">
+                      <span className="block text-sm font-semibold text-ice-50">Saurabh Chaudhari</span>
+                      <span className="block text-xs text-ice-400">
+                        You work with me directly<span className="hidden sm:inline"> · Pune, India</span>
+                      </span>
+                    </span>
+                  </a>
+                )}
               </div>
               <div className="h-[34vh] md:h-[460px]">
                 {show3d && (
@@ -400,18 +422,30 @@ export default function WorkWithMe() {
                           <dd className="text-ice-50">{w.result}</dd>
                         </div>
                       </dl>
-                      {w.live && (
-                        <a
-                          href={w.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-track={`demo:${w.name}`}
-                          data-cursor="hover"
-                          className="frost-btn mt-5"
-                        >
-                          Open live demo
-                        </a>
-                      )}
+                      <div className="mt-5 flex flex-wrap gap-3">
+                        {w.live && (
+                          <a
+                            href={w.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-track={`demo:${w.name}`}
+                            data-cursor="hover"
+                            className="frost-btn"
+                          >
+                            Open live demo
+                          </a>
+                        )}
+                        {w.caseStudy && (
+                          <Link href={w.caseStudy} data-track={`case-study:${w.name}`} data-cursor="hover" className="frost-btn">
+                            How it was built
+                          </Link>
+                        )}
+                        {w.more && (
+                          <Link href={w.more.href} data-track={`industry:${w.name}`} data-cursor="hover" className="frost-btn">
+                            {w.more.label} →
+                          </Link>
+                        )}
+                      </div>
                     </div>
                     {w.image && (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -423,7 +457,7 @@ export default function WorkWithMe() {
                       />
                     )}
                     {w.gallery && (
-                      <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="md:col-span-2 grid grid-cols-2 gap-3 sm:gap-4">
                         {w.gallery.map((g) => (
                           <a
                             key={g.src}
@@ -446,6 +480,40 @@ export default function WorkWithMe() {
                         ))}
                       </div>
                     )}
+                  </Reveal>
+                ))}
+              </div>
+
+              <Reveal>
+                <p className="mt-12 font-mono text-sm text-ice-400">{"// more design samples"}</p>
+              </Reveal>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {SAMPLES.map((d, i) => (
+                  <Reveal key={d.name} delay={i * 80}>
+                    <a
+                      href={d.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track={`demo:${d.name}`}
+                      data-cursor="hover"
+                      className="group flex h-full items-center gap-4 rounded-2xl bg-ink-1/90 border border-ink-3 p-4 transition-colors hover:border-ice-500/60"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={d.image}
+                        alt={`${d.name} screenshot`}
+                        loading="lazy"
+                        className="w-28 sm:w-36 flex-none aspect-[16/10] object-cover object-top rounded-lg border border-ink-3"
+                      />
+                      <div className="min-w-0">
+                        <p className="font-mono text-xs text-ice-400">{d.kind}</p>
+                        <h3 className="mt-1 text-lg font-semibold text-ice-50">{d.name}</h3>
+                        <p className="mt-1 text-sm text-ice-200 leading-snug">{d.body}</p>
+                        <p className="mt-2 text-sm font-semibold text-ice-300 group-hover:text-ice-50 transition-colors">
+                          Open live demo →
+                        </p>
+                      </div>
+                    </a>
                   </Reveal>
                 ))}
               </div>
@@ -545,28 +613,6 @@ export default function WorkWithMe() {
                     <p className="font-mono text-3xl text-ice-400">{s.n}</p>
                     <h3 className="mt-3 text-lg font-semibold text-ice-50">{s.title}</h3>
                     <p className="mt-2 text-sm text-ice-200 leading-relaxed">{s.body}</p>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Working worldwide */}
-          <section id="worldwide" className="p-6 sm:p-10 md:p-14 py-20">
-            <div className="max-w-6xl mx-auto">
-              <Reveal>
-                <p className="font-mono text-sm text-ice-400 mb-3">{"// remote"}</p>
-              </Reveal>
-              <Reveal delay={80}>
-                <h2 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] text-ice-50 leading-[1]">
-                  Working with you, wherever you are
-                </h2>
-              </Reveal>
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {REMOTE.map((r, i) => (
-                  <Reveal key={r.title} delay={i * 80} className="rounded-2xl bg-ink-1/90 border border-ink-3 p-6">
-                    <h3 className="text-lg font-semibold text-ice-50">{r.title}</h3>
-                    <p className="mt-2 text-sm text-ice-200 leading-relaxed">{r.body}</p>
                   </Reveal>
                 ))}
               </div>

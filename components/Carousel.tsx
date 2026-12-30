@@ -8,13 +8,15 @@ type Props = {
   // carousel UI testable/authentic while the user fills in assets later.
   projectNum: string;
   altPrefix?: string;
+  // One description per slide; falls back to "<altPrefix> <n>".
+  alts?: string[];
 };
 
 // Lightweight carousel: prev/next arrows, dot indicators, auto-advance with
 // pause on hover. Uses plain <img> for placeholders swap-in. If `media` is
 // missing or empty we render 3 placeholder slides with varying gradients so
 // the UI still reads as a gallery.
-export default function Carousel({ media, projectNum, altPrefix = "Screenshot" }: Props) {
+export default function Carousel({ media, projectNum, altPrefix = "Screenshot", alts }: Props) {
   const slides =
     media && media.length > 0
       ? media
@@ -53,7 +55,7 @@ export default function Carousel({ media, projectNum, altPrefix = "Screenshot" }
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={src}
-                alt={`${altPrefix} ${i + 1}`}
+                alt={alts?.[i] ?? `${altPrefix} ${i + 1}`}
                 className="carousel__img"
                 loading="lazy"
               />

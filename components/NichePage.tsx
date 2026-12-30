@@ -56,7 +56,7 @@ export default function NichePage({ content: c }: { content: NicheContent }) {
   return (
     <SmoothScroll>
       <div className="relative">
-        <header className="fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-5 flex items-center justify-between">
+        <header className="site-header fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-5 flex items-center justify-between">
           <Link href="/work-with-me" className="flex items-center gap-3" data-cursor="hover">
             <span className="monogram" aria-hidden>
               SC

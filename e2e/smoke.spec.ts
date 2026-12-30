@@ -34,15 +34,70 @@ test("page never scrolls sideways", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("project case study opens and closes", async ({ page }) => {
+test("design project pop-up opens and closes", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "View more" }).first().click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("PulseOps");
-  await expect(dialog).toContainText("// problem");
+  await expect(dialog).toContainText("Véloura");
+  await expect(dialog.getByRole("img", { name: "Véloura storefront home page" })).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+});
+
+test("home links each featured project to its case-study page", async ({ page }) => {
+  await page.goto("/");
+  for (const slug of ["pulseops", "omnipost", "servicehub"]) {
+    await expect(page.locator(`a[href="/projects/${slug}"]`)).toHaveCount(1);
+  }
+  // The stack is readable as text, not only on the 3D keys.
+  await expect(page.locator('[data-kb-section="stack"]')).toContainText("Spring Boot");
+});
+
+for (const cs of [
+  { slug: "pulseops", h1: "PulseOps", text: "row-level security on 33 tables" },
+  { slug: "omnipost", h1: "OmniPost", text: "nothing double-posts" },
+  { slug: "servicehub", h1: "ServiceHub", text: "in daily use at three businesses" },
+]) {
+  test(`case study /projects/${cs.slug} has its own page`, async ({ page, request }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`/projects/${cs.slug}`);
+    await expect(page).toHaveTitle(/Case study · Saurabh Chaudhari/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(cs.h1);
+    await expect(page.locator("main")).toContainText(cs.text);
+    for (const label of ["What I built", "Hardest decision", "Result"]) {
+      await expect(page.getByRole("heading", { name: label, exact: true })).toHaveCount(1);
+    }
+    await expect(page.getByRole("link", { name: "Download CV" }).first()).toHaveAttribute("href", "/cv.pdf");
+    for (const other of ["pulseops", "omnipost", "servicehub"].filter((o) => o !== cs.slug)) {
+      await expect(page.locator(`main a[href="/projects/${other}"]`)).toHaveCount(1);
+    }
+
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = blocks.map((b) => JSON.parse(b)["@type"]);
+    expect(types).toEqual(expect.arrayContaining(["TechArticle", "BreadcrumbList"]));
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://saurabhbuilds.co.in/projects/${cs.slug}`);
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+    expect((await request.get(`/og/case-${cs.slug}.png`)).status()).toBe(200);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("unknown case study is a 404, and the sitemap lists the real ones", async ({ request }) => {
+  expect((await request.get("/projects/nope")).status()).toBe(404);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const slug of ["pulseops", "omnipost", "servicehub"]) expect(sitemap).toContain(`/projects/${slug}`);
+});
+
+test("ServiceHub diagrams use the product's name", async ({ request }) => {
+  for (const f of ["request-path", "safeguards"]) {
+    const svg = await (await request.get(`/projects/service-center/${f}.svg`)).text();
+    expect(svg).toContain("ServiceHub");
+    expect(svg).not.toContain("Service Center SaaS");
+  }
 });
 
 test("CV, share image and icon are served", async ({ request }) => {
@@ -76,7 +131,7 @@ test("freelance page has WhatsApp, about, worldwide and FAQ sections", async ({ 
   await expect(page.getByRole("link", { name: "Chat with Saurabh on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/917972637505/);
   await expect(page.getByRole("link", { name: "WhatsApp me" })).toHaveAttribute("href", /^https:\/\/wa\.me\/917972637505/);
   await expect(page.getByRole("heading", { name: "Hi, I’m Saurabh." })).toHaveCount(1);
-  await expect(page.getByRole("heading", { name: "Working with you, wherever you are" })).toHaveCount(1);
+  await expect(page.locator("details.faq", { hasText: "clients outside India" })).toContainText("UTC+5:30");
   const faq = page.locator("details.faq").first();
   await faq.locator("summary").scrollIntoViewIfNeeded();
   await faq.locator("summary").click();
@@ -98,7 +153,9 @@ test("freelance page renders with services, work and a quote link", async ({ pag
   for (const name of ["ServiceHub", "OmniPost", "Kettle & Crumb", "Véloura", "StayNest"]) {
     await expect(page.getByRole("heading", { name, exact: true })).toHaveCount(1);
   }
-  await expect(page.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "#contact");
+  await expect(page.getByRole("link", { name: "Get a free quote" }).first()).toHaveAttribute("href", "#contact");
+  await expect(page.locator('main a[href="/projects/servicehub"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="/projects/omnipost"]')).toHaveCount(1);
   await expect(page.getByRole("button", { name: "Send enquiry" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Email me your project" })).toHaveAttribute(
     "href",
@@ -201,8 +258,8 @@ for (const p of [
 
 test("freelance page links to the industry pages, sitemap lists them", async ({ page, request }) => {
   await page.goto("/work-with-me");
-  await expect(page.locator('a[href="/service-center-software"]')).toHaveCount(1);
-  await expect(page.locator('a[href="/cafe-website"]')).toHaveCount(1);
+  await expect(page.locator('#industries a[href="/service-center-software"]')).toHaveCount(1);
+  await expect(page.locator('#industries a[href="/cafe-website"]')).toHaveCount(1);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/service-center-software");
   expect(sitemap).toContain("/cafe-website");

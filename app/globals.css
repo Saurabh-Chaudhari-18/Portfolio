@@ -750,6 +750,22 @@ body {
 }
 
 /* Monogram badge in the header. */
+/* Fixed top bar: a soft fade behind it, so page text that scrolls underneath
+   dims out instead of colliding with the name and buttons. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.25rem 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    color-mix(in srgb, var(--background) 90%, transparent) 55%,
+    transparent 100%
+  );
+}
+
 .monogram {
   display: inline-flex;
   align-items: center;
