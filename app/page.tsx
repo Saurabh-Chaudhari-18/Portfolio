@@ -59,39 +59,39 @@ const experiences: Array<{
   bullets: Localised[];
   stack: string[];
 }> = [
-  {
-    role: { en: "Software Engineer" },
-    company: "TRUEBLUE IT Consulting Services",
-    period: { en: "Jan 2026 — Present" },
-    location: { en: "Hybrid · Bengaluru, India" },
-    summary: {
-      en: "I build and maintain enterprise web applications across multiple production modules with Java, Spring Boot, Hibernate/JPA and MySQL, using a layered, object-oriented design that keeps services testable and easy to extend.",
+    {
+      role: { en: "Software Engineer" },
+      company: "XELENTIX SOLUTIONS PVT LTD",
+      period: { en: "Jan 2026 — Present" },
+      location: { en: "Hybrid · Hyderabad, India" },
+      summary: {
+        en: "I build and maintain enterprise web applications across multiple production modules with Java, Spring Boot, Hibernate/JPA and MySQL, using a layered, object-oriented design that keeps services testable and easy to extend.",
+      },
+      bullets: [
+        { en: "RESTful APIs for the web frontend and third-party integrations, documented with Swagger/OpenAPI." },
+        { en: "Internal and external endpoints secured with Spring Security, JWT and role-based authorization." },
+        { en: "Apache Kafka for event-driven communication, so a traffic spike in one module doesn’t cascade." },
+        { en: "Tuned schemas and SQL/JPA queries on data-heavy screens; Docker, Jenkins CI/CD, JUnit and Mockito." },
+      ],
+      stack: ["Java", "Spring Boot", "Hibernate/JPA", "MySQL", "Kafka", "Docker", "Jenkins"],
     },
-    bullets: [
-      { en: "RESTful APIs for the web frontend and third-party integrations, documented with Swagger/OpenAPI." },
-      { en: "Internal and external endpoints secured with Spring Security, JWT and role-based authorization." },
-      { en: "Apache Kafka for event-driven communication, so a traffic spike in one module doesn’t cascade." },
-      { en: "Tuned schemas and SQL/JPA queries on data-heavy screens; Docker, Jenkins CI/CD, JUnit and Mockito." },
-    ],
-    stack: ["Java", "Spring Boot", "Hibernate/JPA", "MySQL", "Kafka", "Docker", "Jenkins"],
-  },
-  {
-    role: { en: "Full Stack Developer" },
-    company: "Sun-Net Inc.",
-    period: { en: "Jan 2025 — Dec 2025" },
-    location: { en: "Onsite · Pune, India" },
-    summary: {
-      en: "RESTful APIs with Java, Spring Boot, Hibernate and Struts2 for high-traffic enterprise applications, on a Java EE MVC architecture with JSP, JavaScript and jQuery frontends.",
+    {
+      role: { en: "Full Stack Developer" },
+      company: "Sun-Net Inc.",
+      period: { en: "Jan 2025 — Dec 2025" },
+      location: { en: "Onsite · Pune, India" },
+      summary: {
+        en: "RESTful APIs with Java, Spring Boot, Hibernate and Struts2 for high-traffic enterprise applications, on a Java EE MVC architecture with JSP, JavaScript and jQuery frontends.",
+      },
+      bullets: [
+        { en: "Fetch Bulk Action for legacy Struts2 modules: fewer redundant DB calls, faster loads under concurrent use." },
+        { en: "Led the real-time service outage tracker end to end: architecture, data flow and schema." },
+        { en: "JMeter load tests on production-scale scenarios; bottlenecks fixed, incidents closed by root-cause analysis." },
+        { en: "Spring APIs for an Android payments client; Git + Jenkins CI/CD to AWS EC2, with S3 for assets." },
+      ],
+      stack: ["Java", "Spring Boot", "Hibernate", "Struts2", "JMeter", "Jenkins", "AWS"],
     },
-    bullets: [
-      { en: "Fetch Bulk Action for legacy Struts2 modules: fewer redundant DB calls, faster loads under concurrent use." },
-      { en: "Led the real-time service outage tracker end to end: architecture, data flow and schema." },
-      { en: "JMeter load tests on production-scale scenarios; bottlenecks fixed, incidents closed by root-cause analysis." },
-      { en: "Spring APIs for an Android payments client; Git + Jenkins CI/CD to AWS EC2, with S3 for assets." },
-    ],
-    stack: ["Java", "Spring Boot", "Hibernate", "Struts2", "JMeter", "Jenkins", "AWS"],
-  },
-];
+  ];
 
 // Track-record tiles: live use first, then figures counted from the test suites and audits.
 const PROOF: Array<{ value: string; label: string; source: string }> = [
@@ -165,19 +165,19 @@ export default function Home() {
           <div className="flex items-center gap-2 pointer-events-auto">
             <SeasonPicker />
             <span className="hidden md:inline-flex">
-            <a
-              href={LINKS.github}
-                  data-track="github"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="hover"
-              className="frost-btn !py-1.5 !px-3 !text-xs"
-            >
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden>
-                <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-              </svg>
-              <span>GitHub</span>
-            </a>
+              <a
+                href={LINKS.github}
+                data-track="github"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="hover"
+                className="frost-btn !py-1.5 !px-3 !text-xs"
+              >
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden>
+                  <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
             </span>
           </div>
         </header>
@@ -536,9 +536,8 @@ export default function Home() {
             >
               <span
                 aria-hidden
-                className={`watermark hidden md:block top-1/2 -translate-y-1/2 ${
-                  p.align === "left" ? "right-[-2vw]" : "left-[-2vw]"
-                }`}
+                className={`watermark hidden md:block top-1/2 -translate-y-1/2 ${p.align === "left" ? "right-[-2vw]" : "left-[-2vw]"
+                  }`}
               >
                 {p.num}
               </span>
@@ -548,10 +547,10 @@ export default function Home() {
                   p.align === "left"
                     ? "max-w-xl relative"
                     : // Right-aligned cards get extra right padding on md+ so
-                      // the action buttons ("Ver más") don't sit under the
-                      // fixed SectionNav dots on the right edge. On mobile they
-                      // collapse to a normal left-aligned full-width card.
-                      "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
+                    // the action buttons ("Ver más") don't sit under the
+                    // fixed SectionNav dots on the right edge. On mobile they
+                    // collapse to a normal left-aligned full-width card.
+                    "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
                 }
               >
                 <Reveal>
@@ -785,7 +784,7 @@ export default function Home() {
                   </a>
                   <a
                     href={LINKS.github}
-                  data-track="github"
+                    data-track="github"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"
@@ -795,7 +794,7 @@ export default function Home() {
                   </a>
                   <a
                     href={LINKS.linkedin}
-                  data-track="linkedin"
+                    data-track="linkedin"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"

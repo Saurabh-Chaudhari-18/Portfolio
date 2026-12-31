@@ -71,7 +71,7 @@ const PERSON_JSON_LD = {
   jobTitle: "Java Backend / Full Stack Engineer",
   email: "mailto:saurabh@saurabhbuilds.co.in",
   address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
-  worksFor: { "@type": "Organization", name: "TRUEBLUE IT Consulting Services" },
+  worksFor: { "@type": "Organization", name: "XELENTIX SOLUTIONS PVT LTD" },
   alumniOf: [
     { "@type": "EducationalOrganization", name: "Centre for Development of Advanced Computing (C-DAC)" },
     { "@type": "CollegeOrUniversity", name: "R C Patel Institute of Technology, Shirpur" },
