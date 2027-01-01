@@ -41,7 +41,7 @@ export const DICT = {
     greeting: { en: "$ whoami" },
     roleLine: { en: "Java Backend / Full Stack Engineer." },
     tagline: {
-      en: "Spring Boot, Kafka and PostgreSQL by day; multi-tenant SaaS built end to end after hours.",
+      en: "Spring Boot, secure REST APIs and SQL tuning by day; multi-tenant SaaS built end to end after hours.",
     },
     meta: { en: "2 years of experience · Pune · open to roles anywhere in India" },
     cv: { en: "Download CV" },
@@ -58,12 +58,17 @@ export const DICT = {
   proof: {
     kicker: { en: "// track record" },
     title: { en: "Track record" },
-    subtitle: { en: "Counted from live use, my test suites and audits, not estimated." },
+    subtitle: { en: "Counted from live use and the test suites, not estimated." },
   },
   experience: {
     kicker: { en: "// experience" },
     title: { en: "Experience" },
     subtitle: { en: "Where I’ve shipped." },
+  },
+  education: {
+    title: { en: "Education" },
+    certificates: { en: "Certificates" },
+    view: { en: "View certificate" },
   },
   projects: {
     kicker: { en: "// project" },
@@ -99,14 +104,12 @@ export const DICT = {
   keyboard: {
     taglines: {
       openjdk: {
-        en: "Home turf. Java 21 for PulseOps, Java EE in the enterprise.",
+        en: "Home turf. Java 21 for MediCore and PulseOps, Java EE in the enterprise.",
       },
       springboot: { en: "My default for anything that serves an API." },
       springsecurity: { en: "JWT, RBAC and filters that say no by default." },
       hibernate: { en: "ORM that stays fast once you read the SQL it writes." },
-      apachekafka: {
-        en: "So a spike in one module doesn’t take down the rest.",
-      },
+      mysql: { en: "The day job’s database. Index first, then paginate." },
       postgresql: { en: "Row-level security on 33 tables. Fail closed." },
       redis: { en: "Celery’s broker and the scheduler’s heartbeat." },
       python: { en: "Second language, first choice for ML and tooling." },

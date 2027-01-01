@@ -47,12 +47,12 @@ export const projects: Project[] = [
   {
     num: "01",
     name: { en: "MediCore — Hospital Management System" },
-    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Next.js", "Docker"],
+    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Docker"],
     desc: {
-      en: "Built to run a whole hospital in one place, in English and Marathi: OPD, wards, lab, imaging, pharmacy, operation theatre, ICU, billing, insurance claims and the registers the law requires.",
+      en: "A team project for a 62-bed hospital. I built most of the backend modules of a system covering OPD, inpatients, lab, pharmacy, operation theatre, ICU, billing and claims, in English and Marathi.",
     },
     details: {
-      en: "Cloud hospital management system for independent Indian hospitals of 20 to 100 beds, in English and Marathi. It covers the OPD visit from registration to receipt, inpatients and beds, lab, X-ray and sonography, pharmacy, operation theatre, ICU, maternity, billing and claims.",
+      en: "Hospital management system for a 62-bed hospital, in English and Marathi. It is a team project, and I built most of the backend modules. The system covers OPD, inpatients, lab, pharmacy, operation theatre, ICU, billing and insurance claims.",
     },
     caseStudy: [
       {
@@ -64,12 +64,10 @@ export const projects: Project[] = [
       {
         label: "What I built",
         items: [
-          "One patient record for every department: a test ordered by the doctor reaches the lab, the bill and the patient’s timeline on its own.",
-          "Seven staff roles, each with its own home screen, checked on every request, plus an audit log that includes who opened which patient record.",
-          "Inpatient care from admission to discharge: a live bed board, NEWS2 early-warning scores, medicine rounds, shift handover and a running bill.",
-          "Money: GST pharmacy billing, claims from pre-authorisation to payment for PM-JAY, MJPJAY and private insurance, day-end cash, and Excel and Tally exports for the accountant.",
-          "Legal registers filled from daily work, including PC&PNDT Form F, medico-legal cases, Schedule H1, narcotics and biomedical waste.",
-          "Online booking without sign-in, a waiting-room token screen, and prescriptions with dose directions in Marathi.",
+          "Most of the backend modules, in Java 21, Spring Boot and PostgreSQL, as part of a team.",
+          "Inpatient care from admission to discharge: a live bed board, NEWS2 early-warning scores, medicine rounds and a running bill.",
+          "GST pharmacy billing, and insurance claims from pre-authorisation to payment for PM-JAY, MJPJAY and private cover, with Tally export.",
+          "Role checks on every request for seven staff roles, each hospital’s data kept separate, and a log of every sensitive action.",
         ],
       },
       {
@@ -77,6 +75,14 @@ export const projects: Project[] = [
         items: [
           "Signed records are never edited. A consultation, report or register entry can only be corrected by an amendment with a reason, so the history always stays complete.",
           "Payments are safe to retry: if the network drops and the request is sent again, the payment is still recorded once. Patient, token, bill and receipt numbers never repeat.",
+        ],
+      },
+      {
+        label: "The full system",
+        items: [
+          "One patient record for every department: a test ordered by the doctor reaches the lab, the bill and the patient’s timeline on its own.",
+          "Legal registers filled from daily work, including PC&PNDT Form F, medico-legal cases, Schedule H1, narcotics and biomedical waste.",
+          "Online booking without sign-in, a waiting-room token screen, and prescriptions with dose directions in Marathi.",
         ],
       },
       {
@@ -95,8 +101,8 @@ export const projects: Project[] = [
       "MediCore request path: from a staff screen through role and hospital checks to one shared patient record",
       "MediCore safeguards and proof: signed records, safe payments, consent checks and tests",
     ],
-    highlights: ["openjdk", "springboot", "postgresql", "nextdotjs", "docker"],
-    badge: { en: "Client project · first version approved" },
+    highlights: ["openjdk", "springboot", "postgresql", "docker"],
+    badge: { en: "Client project · team · first version approved" },
     align: "left",
     section: "project1",
     slug: "medicore",
@@ -176,6 +182,75 @@ export const projects: Project[] = [
   },
   {
     num: "03",
+    name: { en: "ServiceHub — Repairs & GST Billing" },
+    stack: [
+      "Django REST",
+      "PostgreSQL",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "TanStack Query",
+    ],
+    desc: {
+      en: "Subscription SaaS for computer and laptop service centers that I built and run, in daily use at three businesses: job intake, diagnostics, GST invoicing and delivery across 20+ pages.",
+    },
+    details: {
+      en: 'Subscription SaaS for computer and laptop service centers that I built and run, in daily use at three businesses: job intake, diagnostics, GST invoicing and delivery across 20+ pages.',
+    },
+    github: "https://github.com/Saurabh-Chaudhari-18/Service_center_management",
+    caseStudy: [
+      {
+        label: "Problem",
+        items: [
+          'Repair shops run intake, diagnostics, GST invoicing and delivery across branches, and every invoice has to be tax-compliant.',
+        ],
+      },
+      {
+        label: "What I built",
+        items: [
+          'Django REST + Next.js platform with JWT, database-driven RBAC, tenant isolation through PostgreSQL row-level security, Fernet-encrypted device and BIOS passwords, and a job-status state machine with enforced transitions.',
+          'GST billing with automatic CGST/SGST/IGST split, PDF invoices, Excel exports, GSTR-1/3B reports and sequential branch-scoped invoice numbers.',
+        ],
+      },
+      {
+        label: "Hardest decision",
+        items: [
+          'Pessimistic row locking (SELECT … FOR UPDATE) for inventory rather than optimistic retries: a lost race here means selling stock you don’t have.',
+        ],
+      },
+      {
+        label: "Result",
+        items: [
+          'Live on a subscription and in daily use at three businesses. I run hosting, updates and support; customers just log in.',
+          'About 275 backend tests (including tenant-isolation, concurrency and RBAC checks) and 41 Vitest test files, run in CI on every push.',
+        ],
+      },
+    ],
+    media: [
+      "/projects/service-center/request-path.svg",
+      "/projects/service-center/safeguards.svg",
+    ],
+    mediaAlt: [
+      "ServiceHub request path: Next.js app, Django REST, row lock, GST engine, PostgreSQL and exports",
+      "ServiceHub safeguards and proof: tenant isolation, encryption and tests",
+    ],
+    url: "https://service-center-management.vercel.app/login",
+    highlights: ["django", "postgresql", "nextdotjs", "react", "typescript"],
+    badge: { en: "Live · 3 businesses subscribed" },
+    align: "left",
+    section: "project3",
+    slug: "servicehub",
+    short: "ServiceHub",
+    shots: [
+      { src: "/projects/servicehub/dashboard.webp", caption: "Dashboard: today's jobs, quick actions, revenue and pending payments" },
+      { src: "/projects/servicehub/job-card.webp", caption: "Job card: customer, device, diagnosis, parts and status" },
+      { src: "/projects/servicehub/gst-invoice.webp", caption: "GST invoice with HSN/SAC codes, tax and payment summary" },
+      { src: "/projects/servicehub/inventory.webp", caption: "Inventory: parts catalogue, stock levels, cost and selling price" },
+    ],
+  },
+  {
+    num: "04",
     name: { en: "OmniPost — B2B Social Media SaaS" },
     stack: [
       "FastAPI",
@@ -233,79 +308,10 @@ export const projects: Project[] = [
     ],
     highlights: ["fastapi", "python", "postgresql", "redis", "react", "typescript"],
     badge: { en: "Freelance · client project · code private" },
-    align: "left",
-    section: "project3",
-    slug: "omnipost",
-    short: "OmniPost",
-  },
-  {
-    num: "04",
-    name: { en: "ServiceHub — Repairs & GST Billing" },
-    stack: [
-      "Django REST",
-      "PostgreSQL",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind",
-      "TanStack Query",
-    ],
-    desc: {
-      en: "Subscription SaaS for computer and laptop service centers that I built and run, in daily use at three businesses: job intake, diagnostics, GST invoicing and delivery across 20+ pages.",
-    },
-    details: {
-      en: 'Subscription SaaS for computer and laptop service centers that I built and run, in daily use at three businesses: job intake, diagnostics, GST invoicing and delivery across 20+ pages.',
-    },
-    github: "https://github.com/Saurabh-Chaudhari-18/Service_center_management",
-    caseStudy: [
-      {
-        label: "Problem",
-        items: [
-          'Repair shops run intake, diagnostics, GST invoicing and delivery across branches, and every invoice has to be tax-compliant.',
-        ],
-      },
-      {
-        label: "What I built",
-        items: [
-          'Django REST + Next.js platform with JWT, database-driven RBAC, tenant isolation through PostgreSQL row-level security, Fernet-encrypted device and BIOS passwords, and a job-status state machine with enforced transitions.',
-          'GST billing with automatic CGST/SGST/IGST split, PDF invoices, Excel exports, GSTR-1/3B reports and sequential branch-scoped invoice numbers.',
-        ],
-      },
-      {
-        label: "Hardest decision",
-        items: [
-          'Pessimistic row locking (SELECT … FOR UPDATE) for inventory rather than optimistic retries: a lost race here means selling stock you don’t have.',
-        ],
-      },
-      {
-        label: "Result",
-        items: [
-          'Live on a subscription and in daily use at three businesses. I run hosting, updates and support; customers just log in.',
-          'About 275 backend tests (including tenant-isolation, concurrency and RBAC checks) and 41 Vitest test files, run in CI on every push.',
-        ],
-      },
-    ],
-    media: [
-      "/projects/service-center/request-path.svg",
-      "/projects/service-center/safeguards.svg",
-    ],
-    mediaAlt: [
-      "ServiceHub request path: Next.js app, Django REST, row lock, GST engine, PostgreSQL and exports",
-      "ServiceHub safeguards and proof: tenant isolation, encryption and tests",
-    ],
-    url: "https://service-center-management.vercel.app/login",
-    highlights: ["django", "postgresql", "nextdotjs", "react", "typescript"],
-    badge: { en: "Live · 3 businesses subscribed" },
     align: "right",
     section: "project4",
-    slug: "servicehub",
-    short: "ServiceHub",
-    shots: [
-      { src: "/projects/servicehub/dashboard.webp", caption: "Dashboard: today's jobs, quick actions, revenue and pending payments" },
-      { src: "/projects/servicehub/job-card.webp", caption: "Job card: customer, device, diagnosis, parts and status" },
-      { src: "/projects/servicehub/gst-invoice.webp", caption: "GST invoice with HSN/SAC codes, tax and payment summary" },
-      { src: "/projects/servicehub/inventory.webp", caption: "Inventory: parts catalogue, stock levels, cost and selling price" },
-    ],
+    slug: "omnipost",
+    short: "OmniPost",
   },
   {
     num: "05",

@@ -7,7 +7,7 @@
 </defs>
 <rect width="1600" height="800" fill="url(#bg)"/><rect width="1600" height="800" fill="url(#dots)"/><rect width="1600" height="800" fill="url(#glow)"/>
 
-<text x="80" y="92" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="28" fill="#8FB3D9">03 · safeguards &amp; proof</text><text x="80" y="164" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="64" font-weight="700" fill="#EEF4FB" letter-spacing="-1">OmniPost</text>
+<text x="80" y="92" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="28" fill="#8FB3D9">04 · safeguards &amp; proof</text><text x="80" y="164" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="64" font-weight="700" fill="#EEF4FB" letter-spacing="-1">OmniPost</text>
 <text x="80" y="300" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="88" font-weight="500" fill="#EEF4FB">241</text>
 <text x="80" y="346" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="28" fill="#A6C5E4">backend tests</text>
 <text x="448" y="300" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="88" font-weight="500" fill="#EEF4FB">5</text>

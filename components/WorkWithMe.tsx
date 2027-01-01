@@ -155,11 +155,11 @@ const WORK: Work[] = [
   },
   {
     name: "MediCore",
-    kind: "Hospital software · 62-bed hospital",
+    kind: "Hospital software · 62-bed hospital · team project",
     problem:
       "Reception, doctors, wards, the lab, the pharmacy and billing all work on the same patient, and the hospital must keep several registers by law.",
     built:
-      "One system in English and Marathi for OPD, inpatients, lab, pharmacy, operation theatre, ICU, billing and insurance claims, with a screen for each of seven staff roles and online booking for patients.",
+      "Most of the backend, as part of a team, for one system in English and Marathi: OPD, inpatients, lab, pharmacy, operation theatre, ICU, billing and insurance claims, with the right access for each of seven staff roles.",
     result: "The hospital has approved the first version. It runs on demo data today and is not in live use yet.",
     caseStudy: "/projects/medicore",
     gallery: [

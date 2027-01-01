@@ -98,6 +98,22 @@ test("MediCore screens load and never name the hospital", async ({ page, request
   }
 });
 
+test("site matches the CV: skills, project order, education", async ({ page, request }) => {
+  for (const path of ["/", "/projects/medicore", "/work-with-me"]) {
+    expect(await (await request.get(path)).text()).not.toMatch(/kafka/i);
+  }
+  await page.goto("/");
+  await expect(page.locator('[data-kb-section="stack"]')).toContainText("MySQL");
+  for (const [i, name] of ["MediCore", "PulseOps", "ServiceHub", "OmniPost"].entries()) {
+    await expect(page.locator(`[data-kb-section="project${i + 1}"] h2`)).toContainText(name);
+  }
+  const experience = page.locator('[data-kb-section="experience"]');
+  await expect(experience).toContainText("PG-Diploma in Advanced Computing (PG-DAC)");
+  await expect(experience.getByRole("link", { name: /^View certificate/ })).toHaveCount(3);
+  await page.goto("/projects/medicore");
+  await expect(page.locator("main")).toContainText("I built most of the backend modules");
+});
+
 test("unknown case study is a 404, and the sitemap lists the real ones", async ({ request }) => {
   expect((await request.get("/projects/nope")).status()).toBe(404);
   const sitemap = await (await request.get("/sitemap.xml")).text();

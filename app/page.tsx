@@ -70,10 +70,11 @@ const experiences: Array<{
       bullets: [
         { en: "RESTful APIs for the web frontend and third-party integrations, documented with Swagger/OpenAPI." },
         { en: "Internal and external endpoints secured with Spring Security, JWT and role-based authorization." },
-        { en: "Apache Kafka for event-driven communication, so a traffic spike in one module doesn’t cascade." },
-        { en: "Tuned schemas and SQL/JPA queries on data-heavy screens; Docker, Jenkins CI/CD, JUnit and Mockito." },
+        { en: "Sped up the legacy global search across equipment and users with database indexes and pagination." },
+        { en: "Tuned schemas and SQL/JPA queries to cut response times on data-heavy screens." },
+        { en: "Docker, Jenkins CI/CD and production support; JUnit and Mockito tests, and code reviews against SOLID principles." },
       ],
-      stack: ["Java", "Spring Boot", "Hibernate/JPA", "MySQL", "Kafka", "Docker", "Jenkins"],
+      stack: ["Java", "Spring Boot", "Spring Security", "Hibernate/JPA", "MySQL", "Docker", "Jenkins"],
     },
     {
       role: { en: "Full Stack Developer" },
@@ -84,23 +85,57 @@ const experiences: Array<{
         en: "RESTful APIs with Java, Spring Boot, Hibernate and Struts2 for high-traffic enterprise applications, on a Java EE MVC architecture with JSP, JavaScript and jQuery frontends.",
       },
       bullets: [
-        { en: "Fetch Bulk Action for legacy Struts2 modules: fewer redundant DB calls, faster loads under concurrent use." },
-        { en: "Led the real-time service outage tracker end to end: architecture, data flow and schema." },
-        { en: "JMeter load tests on production-scale scenarios; bottlenecks fixed, incidents closed by root-cause analysis." },
+        { en: "Led the real-time service outage tracker end to end: architecture diagrams, data flow and database schema." },
+        { en: "Engineered a Fetch Bulk Action in legacy Struts2 modules that loads data in batches of thousands, so owners, admins and managers can pull all their customer data, potentially millions of records, with fewer database calls." },
+        { en: "JMeter load tests on production-scale scenarios with the bottlenecks fixed; production incidents resolved through root-cause analysis." },
         { en: "Spring APIs for an Android payments client; Git + Jenkins CI/CD to AWS EC2, with S3 for assets." },
       ],
       stack: ["Java", "Spring Boot", "Hibernate", "Struts2", "JMeter", "Jenkins", "AWS"],
     },
   ];
 
-// Track-record tiles: live use first, then figures counted from the test suites and audits.
+// Education and certificates, in the same order and wording as the CV.
+const EDUCATION = [
+  {
+    degree: "PG-Diploma in Advanced Computing (PG-DAC)",
+    school: "Centre for Development of Advanced Computing (C-DAC)",
+    period: "Mar 2023 — Oct 2023",
+    grade: "7.4 / 10",
+  },
+  {
+    degree: "Bachelor of Engineering in Mechanical Engineering",
+    school: "R C Patel Institute of Technology, Shirpur",
+    period: "Jun 2018 — Jun 2022",
+    grade: "8.7 / 10 CGPA",
+  },
+];
+
+const CERTIFICATES = [
+  {
+    name: "Building Scalable Java Microservices with Spring Boot and Spring Cloud",
+    issuer: "Coursera, 2024",
+    url: "https://www.coursera.org/account/accomplishments/verify/AZ5RT3X9Q37K",
+  },
+  {
+    name: "Agentic AI Foundations: Build RAG & MCP Chatbots",
+    issuer: "Coursera",
+    url: "https://coursera.org/share/d2a2a9cf1e690a3795e8b9e1ebdf6097",
+  },
+  {
+    name: "Data Structures and Algorithms",
+    issuer: "2024",
+    url: "https://drive.google.com/file/d/158dyG-Rg2Ee6g1llPlbGho7yYRjJa9w-/view?usp=drive_link",
+  },
+];
+
+// Track-record tiles: live use first, then figures counted from the test suites.
 const PROOF: Array<{ value: string; label: string; source: string }> = [
   { value: "3", label: "businesses running on ServiceHub every day", source: "ServiceHub" },
+  { value: "146", label: "backend tests on a hospital system", source: "MediCore" },
   { value: "257", label: "backend tests passing", source: "PulseOps" },
-  { value: "241", label: "backend tests on real PostgreSQL and Redis", source: "OmniPost" },
   { value: "33", label: "tables under fail-closed row-level security", source: "PulseOps" },
-  { value: "5", label: "browsers in Playwright end-to-end tests", source: "OmniPost" },
-  { value: "0", label: "open P0/P1 findings after a full audit", source: "OmniPost" },
+  { value: "7", label: "staff roles, checked on every request", source: "MediCore" },
+  { value: "241", label: "backend tests on real PostgreSQL and Redis", source: "OmniPost" },
 ];
 
 function pick<T>(loc: Record<Lang, T>, lang: Lang): T {
@@ -480,6 +515,54 @@ export default function Home() {
                   </div>
                 </Reveal>
               ))}
+
+              {/* Education and certificates */}
+              <Reveal
+                as="article"
+                className="relative rounded-2xl bg-ink-1 border border-ink-3 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
+              >
+                <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
+                  {t("education.title")}
+                </h3>
+                <ul className="mt-5 space-y-5">
+                  {EDUCATION.map((e) => (
+                    <li key={e.degree} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                      <div className="max-w-md">
+                        <p className="text-ice-50 font-medium leading-snug">{e.degree}</p>
+                        <p className="mt-1 text-sm text-ice-300">{e.school}</p>
+                      </div>
+                      <div className="sm:text-right">
+                        <p className="font-mono text-xs text-ice-100">{e.period}</p>
+                        <p className="mt-1 font-mono text-xs text-ice-400">{e.grade}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <h4 className="mt-8 pt-6 border-t border-ink-3 text-lg font-semibold text-ice-50">
+                  {t("education.certificates")}
+                </h4>
+                <ul className="mt-4 space-y-3">
+                  {CERTIFICATES.map((c) => (
+                    <li key={c.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <p className="text-ice-100 leading-snug max-w-lg">
+                        {c.name}
+                        <span className="text-ice-400">{" · "}{c.issuer}</span>
+                      </p>
+                      <a
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track="certificate"
+                        data-cursor="hover"
+                        aria-label={`${t("education.view")}: ${c.name}`}
+                        className="text-sm text-ice-200 underline underline-offset-4 decoration-ice-600 hover:text-ice-50"
+                      >
+                        {t("education.view")}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
             </div>
           </section>
 

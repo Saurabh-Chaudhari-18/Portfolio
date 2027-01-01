@@ -37,13 +37,13 @@ export const metadata: Metadata = {
   },
   title: "Saurabh Chaudhari — Java Backend / Full Stack Engineer",
   description:
-    "Portfolio of Saurabh Chaudhari, Java backend and full-stack engineer with 2 years of experience, based in Pune and open to roles anywhere in India: Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS.",
+    "Portfolio of Saurabh Chaudhari, Java backend and full-stack engineer with 2 years of experience, based in Pune and open to roles anywhere in India: Spring Boot, secure REST APIs, PostgreSQL and multi-tenant SaaS.",
   authors: [{ name: "Saurabh Chaudhari" }],
   openGraph: {
     url: "https://saurabhbuilds.co.in",
     title: "Saurabh Chaudhari — Java Backend / Full Stack Engineer",
     description:
-      "Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS: PulseOps, OmniPost and ServiceHub, a GST billing SaaS in daily use.",
+      "Spring Boot, secure REST APIs and PostgreSQL: MediCore, a hospital management system, PulseOps, and ServiceHub, a GST billing SaaS in daily use.",
     type: "website",
     locale: "en_IN",
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Saurabh Chaudhari — Java Backend / Full Stack Engineer",
     description:
-      "Spring Boot, Kafka, PostgreSQL and multi-tenant SaaS: PulseOps, OmniPost and ServiceHub, a GST billing SaaS in daily use.",
+      "Spring Boot, secure REST APIs and PostgreSQL: MediCore, a hospital management system, PulseOps, and ServiceHub, a GST billing SaaS in daily use.",
   },
 };
 
@@ -77,8 +77,8 @@ const PERSON_JSON_LD = {
     { "@type": "CollegeOrUniversity", name: "R C Patel Institute of Technology, Shirpur" },
   ],
   knowsAbout: [
-    "Java", "Spring Boot", "Spring Security", "Hibernate", "Apache Kafka",
-    "PostgreSQL", "Row-level security", "Python", "FastAPI", "Django REST Framework",
+    "Java", "Spring Boot", "Spring Security", "Hibernate", "REST APIs",
+    "PostgreSQL", "MySQL", "Row-level security", "Python", "FastAPI", "Django REST Framework",
     "React", "TypeScript", "Next.js", "Docker", "OpenTelemetry",
   ],
   sameAs: [
