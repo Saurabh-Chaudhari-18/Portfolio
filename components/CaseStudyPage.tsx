@@ -301,7 +301,7 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
               <Reveal>
                 <p className={kicker}>{"// more case studies"}</p>
               </Reveal>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {others.map((o, i) => (
                   <Reveal key={o.slug} delay={i * 80}>
                     <Link

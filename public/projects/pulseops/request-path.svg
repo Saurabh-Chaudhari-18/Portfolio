@@ -7,7 +7,7 @@
 </defs>
 <rect width="1600" height="800" fill="url(#bg)"/><rect width="1600" height="800" fill="url(#dots)"/><rect width="1600" height="800" fill="url(#glow)"/>
 
-<text x="80" y="92" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="28" fill="#8FB3D9">01 · request path</text><text x="80" y="164" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="64" font-weight="700" fill="#EEF4FB" letter-spacing="-1">PulseOps</text>
+<text x="80" y="92" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="28" fill="#8FB3D9">02 · request path</text><text x="80" y="164" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="64" font-weight="700" fill="#EEF4FB" letter-spacing="-1">PulseOps</text>
 <rect x="80" y="230" width="440" height="200" rx="22" fill="#0F2240" stroke="#2D5487" stroke-width="2.5"/>
 <text x="108" y="278" font-family="'Geist Mono', Consolas, 'SFMono-Regular', monospace" font-size="24" fill="#6CADEF">01</text>
 <text x="108" y="330" font-family="Geist, 'Segoe UI', Inter, system-ui, sans-serif" font-size="38" font-weight="600" fill="#EEF4FB">OTel Java agent</text>

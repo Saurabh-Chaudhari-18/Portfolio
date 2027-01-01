@@ -18,7 +18,7 @@ test("home renders without runtime errors", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Saurabh");
   await expect(page.getByRole("link", { name: /Download CV/i })).toHaveAttribute("href", "/cv.pdf");
 
-  for (const id of ["hero", "stack", "experience", "proof", "project1", "project2", "project3", "design", "contact"]) {
+  for (const id of ["hero", "stack", "experience", "proof", "project1", "project2", "project3", "project4", "design", "contact"]) {
     await expect(page.locator(`[data-kb-section="${id}"]`)).toHaveCount(1);
   }
 
@@ -47,7 +47,7 @@ test("design project pop-up opens and closes", async ({ page }) => {
 
 test("home links each featured project to its case-study page", async ({ page }) => {
   await page.goto("/");
-  for (const slug of ["pulseops", "omnipost", "servicehub"]) {
+  for (const slug of ["medicore", "pulseops", "omnipost", "servicehub"]) {
     await expect(page.locator(`a[href="/projects/${slug}"]`)).toHaveCount(1);
   }
   // The stack is readable as text, not only on the 3D keys.
@@ -55,6 +55,7 @@ test("home links each featured project to its case-study page", async ({ page })
 });
 
 for (const cs of [
+  { slug: "medicore", h1: "MediCore", text: "not in live use yet" },
   { slug: "pulseops", h1: "PulseOps", text: "row-level security on 33 tables" },
   { slug: "omnipost", h1: "OmniPost", text: "nothing double-posts" },
   { slug: "servicehub", h1: "ServiceHub", text: "in daily use at three businesses" },
@@ -70,7 +71,7 @@ for (const cs of [
       await expect(page.getByRole("heading", { name: label, exact: true })).toHaveCount(1);
     }
     await expect(page.getByRole("link", { name: "Download CV" }).first()).toHaveAttribute("href", "/cv.pdf");
-    for (const other of ["pulseops", "omnipost", "servicehub"].filter((o) => o !== cs.slug)) {
+    for (const other of ["medicore", "pulseops", "omnipost", "servicehub"].filter((o) => o !== cs.slug)) {
       await expect(page.locator(`main a[href="/projects/${other}"]`)).toHaveCount(1);
     }
 
@@ -89,7 +90,7 @@ for (const cs of [
 test("unknown case study is a 404, and the sitemap lists the real ones", async ({ request }) => {
   expect((await request.get("/projects/nope")).status()).toBe(404);
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const slug of ["pulseops", "omnipost", "servicehub"]) expect(sitemap).toContain(`/projects/${slug}`);
+  for (const slug of ["medicore", "pulseops", "omnipost", "servicehub"]) expect(sitemap).toContain(`/projects/${slug}`);
 });
 
 test("ServiceHub diagrams use the product's name", async ({ request }) => {

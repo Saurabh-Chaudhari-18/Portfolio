@@ -87,6 +87,16 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posZ: 0,
     scale: 0.85,
   },
+  // Project 4 — right-aligned again, keyboard left.
+  project4: {
+    yaw: 0.5,
+    pitch: 0.8,
+    roll: -0.3,
+    posX: -1.9,
+    posY: 0.2,
+    posZ: 0,
+    scale: 0.85,
+  },
   experience: {
     yaw: Math.PI * 0.3,
     pitch: Math.PI * 0.08,

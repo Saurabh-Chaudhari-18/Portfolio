@@ -32,7 +32,7 @@ export type Project = ProjectDetail & {
   align: "left" | "right";
   // Featured case studies get a full-screen section each; "design" projects
   // are grouped into one card grid so the page stays short.
-  section: "project1" | "project2" | "project3" | "design";
+  section: "project1" | "project2" | "project3" | "project4" | "design";
   // Featured projects have their own page at /projects/<slug>.
   slug?: string;
   // Short name without the tagline, for titles and links.
@@ -44,6 +44,64 @@ export type Project = ProjectDetail & {
 export const projects: Project[] = [
   {
     num: "01",
+    name: { en: "MediCore — Hospital Management System" },
+    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Next.js", "Docker"],
+    desc: {
+      en: "Built to run a whole hospital in one place, in English and Marathi: OPD, wards, lab, imaging, pharmacy, operation theatre, ICU, billing, insurance claims and the registers the law requires.",
+    },
+    details: {
+      en: "Cloud hospital management system for independent Indian hospitals of 20 to 100 beds, in English and Marathi. It covers the OPD visit from registration to receipt, inpatients and beds, lab, X-ray and sonography, pharmacy, operation theatre, ICU, maternity, billing and claims.",
+    },
+    caseStudy: [
+      {
+        label: "Problem",
+        items: [
+          "Reception, doctors, nurses, the lab, the pharmacy and billing all work on the same patient. Nobody should type the same thing twice, and nobody should see more than their job needs.",
+        ],
+      },
+      {
+        label: "What I built",
+        items: [
+          "One patient record for every department: a test ordered by the doctor reaches the lab, the bill and the patient’s timeline on its own.",
+          "Seven staff roles, each with its own home screen, checked on every request, plus an audit log that includes who opened which patient record.",
+          "Inpatient care from admission to discharge: a live bed board, NEWS2 early-warning scores, medicine rounds, shift handover and a running bill.",
+          "Money: GST pharmacy billing, claims from pre-authorisation to payment for PM-JAY, MJPJAY and private insurance, day-end cash, and Excel and Tally exports for the accountant.",
+          "Legal registers filled from daily work, including PC&PNDT Form F, medico-legal cases, Schedule H1, narcotics and biomedical waste.",
+          "Online booking without sign-in, a waiting-room token screen, and prescriptions with dose directions in Marathi.",
+        ],
+      },
+      {
+        label: "Hardest decision",
+        items: [
+          "Signed records are never edited. A consultation, report or register entry can only be corrected by an amendment with a reason, so the history always stays complete.",
+          "Payments are safe to retry: if the network drops and the request is sent again, the payment is still recorded once. Patient, token, bill and receipt numbers never repeat.",
+        ],
+      },
+      {
+        label: "Result",
+        items: [
+          "The first client, a 62-bed hospital, has approved the first version. It runs on demo data today and is not in live use yet.",
+          "146 automated backend tests check the main rules, and the whole system ships as one Docker setup with HTTPS.",
+        ],
+      },
+    ],
+    media: [
+      "/projects/medicore/request-path.svg",
+      "/projects/medicore/safeguards.svg",
+    ],
+    mediaAlt: [
+      "MediCore request path: from a staff screen through role and hospital checks to one shared patient record",
+      "MediCore safeguards and proof: signed records, safe payments, consent checks and tests",
+    ],
+    highlights: ["openjdk", "springboot", "postgresql", "nextdotjs", "docker"],
+    badge: { en: "Client project · first version approved" },
+    align: "left",
+    section: "project1",
+    slug: "medicore",
+    short: "MediCore",
+  },
+  {
+    num: "02",
     name: { en: "PulseOps — Observability & Incident Intelligence" },
     stack: [
       "Java 21",
@@ -101,13 +159,13 @@ export const projects: Project[] = [
     ],
     highlights: ["openjdk", "springboot", "postgresql", "opentelemetry", "fastapi"],
     badge: { en: "Personal project · in progress" },
-    align: "left",
-    section: "project1",
+    align: "right",
+    section: "project2",
     slug: "pulseops",
     short: "PulseOps",
   },
   {
-    num: "02",
+    num: "03",
     name: { en: "OmniPost — B2B Social Media SaaS" },
     stack: [
       "FastAPI",
@@ -165,13 +223,13 @@ export const projects: Project[] = [
     ],
     highlights: ["fastapi", "python", "postgresql", "redis", "react", "typescript"],
     badge: { en: "Freelance · client project · code private" },
-    align: "right",
-    section: "project2",
+    align: "left",
+    section: "project3",
     slug: "omnipost",
     short: "OmniPost",
   },
   {
-    num: "03",
+    num: "04",
     name: { en: "ServiceHub — Repairs & GST Billing" },
     stack: [
       "Django REST",
@@ -228,8 +286,8 @@ export const projects: Project[] = [
     url: "https://service-center-management.vercel.app/login",
     highlights: ["django", "postgresql", "nextdotjs", "react", "typescript"],
     badge: { en: "Live · 3 businesses subscribed" },
-    align: "left",
-    section: "project3",
+    align: "right",
+    section: "project4",
     slug: "servicehub",
     short: "ServiceHub",
     shots: [
@@ -240,7 +298,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    num: "04",
+    num: "05",
     name: { en: "Véloura — Editorial E-Commerce Storefront" },
     stack: [
       "Next.js",
@@ -277,7 +335,7 @@ export const projects: Project[] = [
     section: "design",
   },
   {
-    num: "05",
+    num: "06",
     name: { en: "StayNest — Boutique Hotel & Stay Booking UI" },
     stack: [
       "React 19",
@@ -313,7 +371,7 @@ export const projects: Project[] = [
     section: "design",
   },
   {
-    num: "06",
+    num: "07",
     name: { en: "Kettle & Crumb — Café Website with QR Table Ordering" },
     stack: [
       "Next.js 15",
