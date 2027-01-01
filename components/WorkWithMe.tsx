@@ -154,6 +154,20 @@ const WORK: Work[] = [
     ],
   },
   {
+    name: "MediCore",
+    kind: "Hospital software · 62-bed hospital",
+    problem:
+      "Reception, doctors, wards, the lab, the pharmacy and billing all work on the same patient, and the hospital must keep several registers by law.",
+    built:
+      "One system in English and Marathi for OPD, inpatients, lab, pharmacy, operation theatre, ICU, billing and insurance claims, with a screen for each of seven staff roles and online booking for patients.",
+    result: "The hospital has approved the first version. It runs on demo data today and is not in live use yet.",
+    caseStudy: "/projects/medicore",
+    gallery: [
+      { src: "/projects/medicore/dashboard.webp", caption: "Owner's day book: beds, visits, collections and what needs attention" },
+      { src: "/projects/medicore/bed-board.webp", caption: "Bed board by ward, on demo data" },
+    ],
+  },
+  {
     name: "OmniPost",
     kind: "SaaS · social media agencies",
     problem:

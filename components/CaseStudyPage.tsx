@@ -214,6 +214,11 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
                 <Reveal delay={80}>
                   <h2 className={h2}>Screens from the real system</h2>
                 </Reveal>
+                {p.shotsNote && (
+                  <Reveal delay={120}>
+                    <p className="mt-4 text-ice-200 max-w-2xl leading-relaxed">{p.shotsNote}</p>
+                  </Reveal>
+                )}
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {p.shots.map((g, i) => (
                     <Reveal key={g.src} delay={i * 60} as="figure">

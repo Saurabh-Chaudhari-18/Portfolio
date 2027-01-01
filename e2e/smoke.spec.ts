@@ -87,6 +87,17 @@ for (const cs of [
   });
 }
 
+test("MediCore screens load and never name the hospital", async ({ page, request }) => {
+  for (const path of ["/", "/projects/medicore", "/work-with-me"]) {
+    expect(await (await request.get(path)).text()).not.toMatch(/patil hospital|chopda/i);
+  }
+  await page.goto("/projects/medicore");
+  await expect(page.locator("main")).toContainText("made-up demo data");
+  for (const f of ["dashboard", "bed-board", "appointments", "claims"]) {
+    expect((await request.get(`/projects/medicore/${f}.webp`)).status()).toBe(200);
+  }
+});
+
 test("unknown case study is a 404, and the sitemap lists the real ones", async ({ request }) => {
   expect((await request.get("/projects/nope")).status()).toBe(404);
   const sitemap = await (await request.get("/sitemap.xml")).text();

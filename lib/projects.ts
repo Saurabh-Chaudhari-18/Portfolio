@@ -39,6 +39,8 @@ export type Project = ProjectDetail & {
   short?: string;
   // Real product screens shown on the case-study page.
   shots?: { src: string; caption: string }[];
+  // One line under the screens' heading, e.g. what data they show.
+  shotsNote?: string;
 };
 
 export const projects: Project[] = [
@@ -99,6 +101,14 @@ export const projects: Project[] = [
     section: "project1",
     slug: "medicore",
     short: "MediCore",
+    shotsNote:
+      "The first version, running on made-up demo data. Hospital and doctor names and phone numbers are hidden.",
+    shots: [
+      { src: "/projects/medicore/dashboard.webp", caption: "Owner's day book: beds in use by ward, visits, collections and what needs attention" },
+      { src: "/projects/medicore/bed-board.webp", caption: "Bed board: 62 beds across 8 wards, with who is in each bed and for how long" },
+      { src: "/projects/medicore/appointments.webp", caption: "Reception: online bookings and today's queue, with check-in and WhatsApp confirmation" },
+      { src: "/projects/medicore/claims.webp", caption: "Claims by payer, the monthly Form F deadline, and stock that is low or expired" },
+    ],
   },
   {
     num: "02",
